@@ -2,25 +2,43 @@
 <html lang="en">
   <head>
     <title>Manish Raj</title>
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Manish Raj, Staff Engineer at Egnyte. Full stack engineer in Pune, India."
+    />
     <link
       id="favicon"
       rel="shortcut icon"
       type="image/png"
       href="/images/favicon.png"
     />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="canonical" href="https://manishraj.dev/" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://manishraj.dev/" />
+    <meta property="og:title" content="Manish Raj · Staff Engineer @ Egnyte" />
+    <meta
+      property="og:description"
+      content="Full stack engineer in Pune, India."
+    />
+    <meta property="og:image" content="https://manishraj.dev/images/me.jpg" />
+    <meta property="og:image:width" content="800" />
+    <meta property="og:image:height" content="800" />
+    <meta name="twitter:card" content="summary" />
     <style>
       html,
       body {
         padding: 0;
         margin: 0;
-        font-family: Verdana, Sans-Serif;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       }
 
       /* cards */
       .card {
         box-sizing: border-box;
         height: 100vh;
+        height: 100dvh;
         display: grid;
         place-items: center;
       }
@@ -72,22 +90,24 @@
         height: 1px;
         left: 50%;
         position: absolute;
-        background: #434343;
+        background: currentColor;
         transition: width 0.3s ease 0s, left 0.3s ease 0s;
         width: 0;
       }
-      a.text-underline:hover:after {
+      a.text-underline:hover:after,
+      a.text-underline:focus-visible:after {
         width: 100%;
         left: 0;
       }
       .avatar {
         width: 256px;
+        height: auto;
         border-radius: 50%;
         border: 4px solid #ddd;
-        transition: width 0.3s ease 0s;
+        transition: transform 0.3s ease 0s;
       }
       .avatar:hover {
-        width: 272px;
+        transform: scale(1.03);
       }
       .social_row {
         display: flex;
@@ -96,10 +116,41 @@
       }
       .social {
         padding: 0 4px;
-        filter: opacity(0.7);
+        opacity: 0.7;
         width: 32px;
         height: 32px;
         border-radius: 4px;
+        transition: color 0.2s, opacity 0.2s;
+      }
+      a:hover .social,
+      a:focus-visible .social {
+        opacity: 1;
+        color: #cb4b16;
+      }
+      .social_row a {
+        color: inherit;
+      }
+      .role {
+        color: #cb4b16;
+      }
+      a:focus-visible {
+        outline: 2px solid #cb4b16;
+        outline-offset: 4px;
+        border-radius: 4px;
+      }
+
+      /* dark mode follows the system setting */
+      @media (prefers-color-scheme: dark) {
+        .card1 {
+          background: #161819;
+          color: #d8d8d8;
+        }
+        .avatar {
+          border-color: #333;
+        }
+        .role {
+          color: #f0703a;
+        }
       }
     </style>
   </head>
@@ -108,15 +159,20 @@
     <div class="card card1">
       <div class="text-center">
         <p>
-          <img
-            class="avatar"
-            src="/images/me.jpg"
-            alt="Manish Raj - profile image"
-          />
+          <picture>
+            <source srcset="/images/me-512.webp" type="image/webp" />
+            <img
+              class="avatar"
+              src="/images/me-512.jpg"
+              width="256"
+              height="256"
+              alt="Manish Raj - profile image"
+            />
+          </picture>
         </p>
         <h1 class="text-huge text-upper">Manish Raj</h1>
         <div class="text-center">
-          <p class="text-upper" style="color: #cb4b16">Fullstack Developer</p>
+          <p class="text-upper role">Staff Engineer @ Egnyte</p>
           <p>
             <a class="link-simple text-underline" href="/blog">Blog</a> |
             <a
@@ -129,29 +185,25 @@
           <p class="social_row">
             <a
               target="_blank"
-              title="Linkedin"
+              rel="noopener"
+              title="LinkedIn"
+              aria-label="LinkedIn"
               href="https://www.linkedin.com/in/manish-raj"
-              ><img
-                class="social"
-                src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjxzdmcgY2xhc3M9ImZlYXRoZXIgZmVhdGhlci1saW5rZWRpbiIgZmlsbD0ibm9uZSIgaGVpZ2h0PSIyNCIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIyIiB2aWV3Qm94PSIwIDAgMjQgMjQiIHdpZHRoPSIyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMTYgOGE2IDYgMCAwIDEgNiA2djdoLTR2LTdhMiAyIDAgMCAwLTItMiAyIDIgMCAwIDAtMiAydjdoLTR2LTdhNiA2IDAgMCAxIDYtNnoiLz48cmVjdCBoZWlnaHQ9IjEyIiB3aWR0aD0iNCIgeD0iMiIgeT0iOSIvPjxjaXJjbGUgY3g9IjQiIGN5PSI0IiByPSIyIi8+PC9zdmc+"
-            /></a>
+              ><svg class="social" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect height="12" width="4" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
             <a
               target="_blank"
-              title="Github"
+              rel="noopener"
+              title="GitHub"
+              aria-label="GitHub"
               href="https://github.com/androidfanatic"
-              ><img
-                class="social"
-                src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/PjxzdmcgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTEwLjAxNzIzMzcsMjAuMDAzNjQzMSBDMTAuMDIyNDI5LDIwLjEyNjQ4MzcgMTAuMDA5MTcyNCwyMC4yNDYzNTc5IDkuOTgzMzA0NjEsMjAuMzY3NjkwNiBDOS45Mzc4NDk1MywyMC41ODA4OTczIDkuODUwMDY5MDIsMjAuODA2NTA3IDkuNzI1ODEzNzUsMjEuMDE0OTU2MSBDOS4zNzI1ODk2MywyMS42MDc1MjA1IDguNzcyNTQzODIsMjIuMDAyOTI5NCA4LDIyLjAwMjkyOTQgQzYuMTgwMDk4NDEsMjIuMDAyOTI5NCA1LjQ2NTgzNTY3LDIxLjExMDEwMSA0LjU3MTUyMzMxLDE4Ljg3NDMyMDEgQzMuOTY1ODM1NjcsMTcuMzYwMTAxIDMuNjgwMDk4NDEsMTcuMDAyOTI5NCAzLDE3LjAwMjkyOTQgTDMsMTUuMDAyOTI5NCBDNC44MTk5MDE1OSwxNS4wMDI5Mjk0IDUuNTM0MTY0MzMsMTUuODk1NzU3OSA2LjQyODQ3NjY5LDE4LjEzMTUzODggQzcuMDM0MTY0MzMsMTkuNjQ1NzU3OSA3LjMxOTkwMTU5LDIwLjAwMjkyOTQgOCwyMC4wMDI5Mjk0IEM4LDE5LjcxMjc2NDQgNy45OTYwMjYyNywxOS40NTU3MzYzIDcuOTg3NjYzMzYsMTkuMTA3NjYgQzcuOTY4MDYzMjQsMTguMjkxODc0NSA3Ljk2NTgwOTIxLDE4LjEyNTMyOTQgOC4wMDEzOTk5NCwxNy45MDcyMzI4IEM4LjAxNTYyMjIxLDE3LjQzMTE0NjEgOC4xMzg1MzUwNSwxNy4wOTMzMzc5IDguMzg0OTk2NTcsMTYuNzU4MDU1IEM2LjE1MzE5MTYzLDE2LjI3MjIyMjUgNC42NDc5MjAxMSwxNS4yNjg4NTA3IDMuNzgzOTczNjcsMTMuNjQxNDEzMSBMMy40NjAzMzY5MiwxMi44ODAzMTE2IEMzLjE0NTA0NTIzLDExLjk3NDIwNDUgMywxMC45NDc1MzE0IDMsOS43NjE4Mjc4OSBDMyw4LjM5NjI3MDUgMy40MTYzNDYxMiw3LjE3NTI5NDQ2IDQuMTk0MDE4MDksNi4xNTQ2Njk0MiBDMy45NTE0MjY3Miw1LjE4NDUyNTAxIDMuOTg0NjUwMzUsMy45OTkyMjEzOSA0LjUyMDMwODcyLDIuNjYwNjAyMTMgTDQuNjk1MzM5ODYsMi4yMjMxOTYzNiBMNS4xNDQwNjgwMywyLjA3OTY1OTgyIEM1LjIwNDE0NzAxLDIuMDYwNDQyMTEgNS4yNzcxODQyNywyLjA0MzA4NTE2IDUuMzYyOTg5MzksMi4wMjk2MTc5NSBDNi4yMzY3NjI0LDEuODkyNDc4MjUgNy40ODAxMDQ3NywyLjIxOTY3OTM4IDkuMTA1NTQ2NzMsMy4yNjA4NDM0OCBDMTAuMDYzNzY2OCwzLjAzODcxOTU2IDExLjA3Mjg0NjQsMi45MjY1NzM3NyAxMi4wODg3NzA1LDIuOTI2NTczNzcgQzEyLjk5NjYzMjUsMi45MjY1NzM3NyAxMy44OTk0NTY1LDMuMDE4MDk4MzEgMTQuNzYxNjMyLDMuMTk4NTM5NDEgQzE2LjM0MzA1OTMsMi4yMDgyMDYxMiAxNy41NTIyMzksMS44OTc1OTg2NSAxOC40MDI1MDE3LDIuMDI5NzkzNzYgQzE4LjQ4NzMxOTIsMi4wNDI5ODA4MSAxOC41NTk2MDk2LDIuMDYwMDA1NDEgMTguNjE5MTkyMywyLjA3ODkwMDA1IEwxOS4wNzA3MTQ3LDIuMjIyMDg1MzEgTDE5LjI0NTk1ODMsMi42NjIxNTgyNCBDMTkuNzE0NTUzNSwzLjgzODg5ODA2IDE5Ljc5NDk3NzgsNC45MjMzNjM3MyAxOS42MjQ0Njk1LDUuODcyMjg5NzkgQzIwLjUxODQ2NzQsNi45NDUwMDM4OSAyMSw4LjI2Mzc4MDY3IDIxLDkuNzYxODI3ODkgQzIxLDExLjAyNDc2NTggMjAuOTA5NTIwOCwxMS45NzQ0MjM2IDIwLjY0OTQzLDEyLjg5ODI5ODggTDIwLjM3NDkwMywxMy42NTE2NTk4IEMxOS42NTYyODI4LDE1LjI3NzM3MTIgMTguMDcxNDYzLDE2LjI5MTk5MzQgMTUuNjI3NTMyLDE2Ljc3NTI0ODggQzE1Ljg4MTU1NSwxNy4xMjY5Njg1IDE2LDE3LjQ4NDAxNjQgMTYsMTguMDAyOTI5NCBMMTYsMTkuMDAyOTI5NCBDMTYsMTkuNDg3NTMyOCAxNiwxOS41MDI0NTUzIDE1Ljk5ODg5NzEsMjAuMDAyOTMzMiBDMTYuMDAxMTY3NywyMC4wMzg4NjgzIDE2LjAwNDE2NzQsMjAuMDU2NDY4MSAxNi4wMDc0NDA5LDIwLjA2NzQzNDMgQzE2LjAwNjkwNTEsMjAuMDY3NjIwNyAxNi4wMDQ0MjQ4LDIwLjcxMjc4NTggMTYsMjIuMDAyOTI5NCBDMTUuMTQ4MjA2MiwyMi4wMDI5Mjk0IDE0LjUxNDg2ODcsMjEuNTg3NTI2NCAxNC4yMDMzNzUzLDIwLjkzMjI1NjEgQzE0LjA0MTg3NjEsMjAuNTkyNTE5NiAxMy45OTM2MjY2LDIwLjI2ODExOTYgMTQsMTkuOTg4NzI4MiBMMTQsMTguMDAyOTI5NCBDMTQsMTcuOTE5MDgyOCAxMy45OTcwOTAzLDE3LjkxNDIzMzMgMTMuNzkyODkzMiwxNy43MTAwMzYyIEMxMy4yNDcwOTAzLDE3LjE2NDIzMzMgMTMsMTYuNzUyNDE2MiAxMywxNi4wMDI5Mjk0IEwxMywxNS4wOTgzMjcgTDEzLjkwMDA3NDksMTUuMDA3OTM0NSBDMTYuNTc5MzQzOSwxNC43Mzg4NjE0IDE4LjAzNjUzNzUsMTMuOTk0ODA5IDE4LjUxOTY3NzksMTIuOTA3ODM4NiBMMTguNzQ1NDYyMSwxMi4yOTA2MDA3IEMxOC45MjUxMTcsMTEuNjQ1MjIwMSAxOSwxMC44NTkyNTczIDE5LDkuNzYxODI3ODkgQzE5LDguNTk1NzM3NyAxOC41OTI5MDQ2LDcuNjMyNDY3NyAxNy44MjI5OTI0LDYuODYyODU4MjkgTDE3LjM5OTgwOSw2LjQzOTg0MTM2IEwxNy41NzI1MjY5LDUuODY2OTU3NDIgQzE3LjcyNTk2NzUsNS4zNTgwMTM5NiAxNy43NjI0MzMxLDQuNzU1Nzg4NiAxNy42MDAxMDc5LDQuMDY4ODk2NDYgQzE3LjU3MzEyNjUsNC4wNzU3MzE1NSAxNy41NDUwOTA4LDQuMDgzMTgwMDkgMTcuNTE1OTg4Nyw0LjA5MTI4MjE2IEMxNi45ODA1NDQyLDQuMjQwMzUwOTQgMTYuMzEyMDMxNSw0LjU2MDIxNDc5IDE1LjUwNjQ0NzEsNS4wOTg2OTE1OSBMMTUuMTM5MDE5LDUuMzQ0MjkxNTQgTDE0LjcxMDA1NjcsNS4yMzc5MjQxMyBDMTMuODgwMzg4LDUuMDMyMTk1OCAxMi45ODg4NTE2LDQuOTI2NTczNzcgMTIuMDg4NzcwNSw0LjkyNjU3Mzc3IEMxMS4wODc4NjI2LDQuOTI2NTczNzcgMTAuMDk4NDYzNyw1LjA1MzkyMTE5IDkuMTg0NDU5MTcsNS4zMDMwOTcxMSBMOC43Mzg0MDUwNyw1LjQyNDcwMDM5IEw4LjM1NjgxODIsNS4xNjM2NTgxIEM3LjUyMzYyNTc1LDQuNTkzNjczOTUgNi44MzE0NTE3OSw0LjI1NDcwODMxIDYuMjc2NDI0MDgsNC4wOTYzNjUyNCBDNi4yMzY3ODQ0OSw0LjA4NTA1NjUyIDYuMTk5MDQwNTcsNC4wNzQ5NDA3NyA2LjE2MzE2NDI3LDQuMDY1OTIyNjMgQzUuOTY5NTIxNyw0Ljg2MDkwNjYgNi4wNDYxMTEyNiw1LjUxNDA1NTgzIDYuMjQyMjMwMTIsNi4wMDQxNjAxNSBMNi40NzczODMwNSw2LjU5MTgxMTI4IEw2LjA0Njg4NDk5LDcuMDU1ODE3OTMgQzUuMzYwODk3MzEsNy43OTUyMDA3MSA1LDguNjk0OTY3MDUgNSw5Ljc2MTgyNzg5IEM1LDEwLjczODU4NzQgNS4xMTQzNDQzOSwxMS41NDc5NTA5IDUuMzIzODgyNTIsMTIuMTU3NjI1NCBMNS41ODU1NjY5OSwxMi43NzcwNTg4IEM2LjIzOTczODY5LDE0LjAwNDU4MjMgNy42MjkyMDQzMiwxNC43NDMwNzYgMTAuMTA2NTc5MiwxNS4wMDg2MjUyIEwxMSwxNS4xMDQzOTA4IEwxMSwxNi4wMDI5Mjk0IEMxMSwxNi43NTI0MTYyIDEwLjc1MjkwOTcsMTcuMTY0MjMzMyAxMC4yMDcxMDY4LDE3LjcxMDAzNjIgQzEwLjAwMjkwOTcsMTcuOTE0MjMzMyAxMCwxNy45MTkwODI4IDEwLDE4LjAwMjkyOTQgTDkuOTgyNzYzNDUsMTguMTg3Nzk2OSBDOS45NzEzNTc5OSwxOC4yNDg0Mjg5IDkuOTcxMzU3OTksMTguNDA0OTg0IDkuOTg3MDg2MzYsMTkuMDU5NjIxNyBDOS45OTQzMjAyNCwxOS4zNjA3MDY1IDkuOTk4NDQyNzEsMTkuNTk5MDExNiA5Ljk5OTYzNDc3LDE5Ljg0ODAzNTEgQzEwLjAxMTU4MjgsMTkuODk5NTg1NSAxMC4wMTMzODksMTkuOTMyODQzOSAxMC4wMTcyMzM3LDIwLjAwMzY0MzEgWiIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9zdmc+"
-            /></a>
+              ><svg class="social" aria-hidden="true" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10.0172337,20.0036431 C10.022429,20.1264837 10.0091724,20.2463579 9.98330461,20.3676906 C9.93784953,20.5808973 9.85006902,20.806507 9.72581375,21.0149561 C9.37258963,21.6075205 8.77254382,22.0029294 8,22.0029294 C6.18009841,22.0029294 5.46583567,21.110101 4.57152331,18.8743201 C3.96583567,17.360101 3.68009841,17.0029294 3,17.0029294 L3,15.0029294 C4.81990159,15.0029294 5.53416433,15.8957579 6.42847669,18.1315388 C7.03416433,19.6457579 7.31990159,20.0029294 8,20.0029294 C8,19.7127644 7.99602627,19.4557363 7.98766336,19.10766 C7.96806324,18.2918745 7.96580921,18.1253294 8.00139994,17.9072328 C8.01562221,17.4311461 8.13853505,17.0933379 8.38499657,16.758055 C6.15319163,16.2722225 4.64792011,15.2688507 3.78397367,13.6414131 L3.46033692,12.8803116 C3.14504523,11.9742045 3,10.9475314 3,9.76182789 C3,8.3962705 3.41634612,7.17529446 4.19401809,6.15466942 C3.95142672,5.18452501 3.98465035,3.99922139 4.52030872,2.66060213 L4.69533986,2.22319636 L5.14406803,2.07965982 C5.20414701,2.06044211 5.27718427,2.04308516 5.36298939,2.02961795 C6.2367624,1.89247825 7.48010477,2.21967938 9.10554673,3.26084348 C10.0637668,3.03871956 11.0728464,2.92657377 12.0887705,2.92657377 C12.9966325,2.92657377 13.8994565,3.01809831 14.761632,3.19853941 C16.3430593,2.20820612 17.552239,1.89759865 18.4025017,2.02979376 C18.4873192,2.04298081 18.5596096,2.06000541 18.6191923,2.07890005 L19.0707147,2.22208531 L19.2459583,2.66215824 C19.7145535,3.83889806 19.7949778,4.92336373 19.6244695,5.87228979 C20.5184674,6.94500389 21,8.26378067 21,9.76182789 C21,11.0247658 20.9095208,11.9744236 20.64943,12.8982988 L20.374903,13.6516598 C19.6562828,15.2773712 18.071463,16.2919934 15.627532,16.7752488 C15.881555,17.1269685 16,17.4840164 16,18.0029294 L16,19.0029294 C16,19.4875328 16,19.5024553 15.9988971,20.0029332 C16.0011677,20.0388683 16.0041674,20.0564681 16.0074409,20.0674343 C16.0069051,20.0676207 16.0044248,20.7127858 16,22.0029294 C15.1482062,22.0029294 14.5148687,21.5875264 14.2033753,20.9322561 C14.0418761,20.5925196 13.9936266,20.2681196 14,19.9887282 L14,18.0029294 C14,17.9190828 13.9970903,17.9142333 13.7928932,17.7100362 C13.2470903,17.1642333 13,16.7524162 13,16.0029294 L13,15.098327 L13.9000749,15.0079345 C16.5793439,14.7388614 18.0365375,13.994809 18.5196779,12.9078386 L18.7454621,12.2906007 C18.925117,11.6452201 19,10.8592573 19,9.76182789 C19,8.5957377 18.5929046,7.6324677 17.8229924,6.86285829 L17.399809,6.43984136 L17.5725269,5.86695742 C17.7259675,5.35801396 17.7624331,4.7557886 17.6001079,4.06889646 C17.5731265,4.07573155 17.5450908,4.08318009 17.5159887,4.09128216 C16.9805442,4.24035094 16.3120315,4.56021479 15.5064471,5.09869159 L15.139019,5.34429154 L14.7100567,5.23792413 C13.880388,5.0321958 12.9888516,4.92657377 12.0887705,4.92657377 C11.0878626,4.92657377 10.0984637,5.05392119 9.18445917,5.30309711 L8.73840507,5.42470039 L8.3568182,5.1636581 C7.52362575,4.59367395 6.83145179,4.25470831 6.27642408,4.09636524 C6.23678449,4.08505652 6.19904057,4.07494077 6.16316427,4.06592263 C5.9695217,4.8609066 6.04611126,5.51405583 6.24223012,6.00416015 L6.47738305,6.59181128 L6.04688499,7.05581793 C5.36089731,7.79520071 5,8.69496705 5,9.76182789 C5,10.7385874 5.11434439,11.5479509 5.32388252,12.1576254 L5.58556699,12.7770588 C6.23973869,14.0045823 7.62920432,14.743076 10.1065792,15.0086252 L11,15.1043908 L11,16.0029294 C11,16.7524162 10.7529097,17.1642333 10.2071068,17.7100362 C10.0029097,17.9142333 10,17.9190828 10,18.0029294 L9.98276345,18.1877969 C9.97135799,18.2484289 9.97135799,18.404984 9.98708636,19.0596217 C9.99432024,19.3607065 9.99844271,19.5990116 9.99963477,19.8480351 C10.0115828,19.8995855 10.013389,19.9328439 10.0172337,20.0036431 Z" fill-rule="evenodd"/></svg></a>
             <a
               target="_blank"
+              rel="noopener"
               title="Instagram"
+              aria-label="Instagram"
               href="https://instagram.com/geek.manish"
-              ><img
-                alt="Instagram"
-                class="social"
-                src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiA/Pjxzdmcgdmlld0JveD0iMCAwIDMyIDMyIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxzdHlsZT4uY2xzLTF7ZmlsbDojMDEwMTAxO308L3N0eWxlPjwvZGVmcz48dGl0bGUvPjxnIGlkPSJJbnN0YWdyYW0iPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTIxLDMwSDExYTksOSwwLDAsMS05LTlWMTFhOSw5LDAsMCwxLDktOUgyMWE5LDksMCwwLDEsOSw5VjIxQTksOSwwLDAsMSwyMSwzMFpNMTEsNGE3LDcsMCwwLDAtNyw3VjIxYTcsNywwLDAsMCw3LDdIMjFhNyw3LDAsMCwwLDctN1YxMWE3LDcsMCwwLDAtNy03WiIvPjxwYXRoIGNsYXNzPSJjbHMtMSIgZD0iTTE2LDIzYTYuODksNi44OSwwLDAsMS0zLS42NiwxLDEsMCwwLDEsLjg1LTEuODEsNSw1LDAsMSwwLTIuMjEtMiwxLDEsMCwxLDEtMS43MywxQTYuOTMsNi45MywwLDAsMSw5LDE2YTcsNywwLDEsMSw3LDdaIi8+PGNpcmNsZSBjbGFzcz0iY2xzLTEiIGN4PSIyMy41IiBjeT0iOC41IiByPSIxLjUiLz48L2c+PC9zdmc+"
-            /></a>
+              ><svg class="social" aria-hidden="true" fill="currentColor" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><g id="Instagram"><path d="M21,30H11a9,9,0,0,1-9-9V11a9,9,0,0,1,9-9H21a9,9,0,0,1,9,9V21A9,9,0,0,1,21,30ZM11,4a7,7,0,0,0-7,7V21a7,7,0,0,0,7,7H21a7,7,0,0,0,7-7V11a7,7,0,0,0-7-7Z"/><path d="M16,23a6.89,6.89,0,0,1-3-.66,1,1,0,0,1,.85-1.81,5,5,0,1,0-2.21-2,1,1,0,1,1-1.73,1A6.93,6.93,0,0,1,9,16a7,7,0,1,1,7,7Z"/><circle cx="23.5" cy="8.5" r="1.5"/></g></svg></a>
           </p>
         </div>
       </div>
@@ -160,26 +212,22 @@
       {
         "@context": "https://schema.org",
         "@type": "Person",
+        "name": "Manish Raj",
+        "jobTitle": "Staff Engineer",
+        "worksFor": { "@type": "Organization", "name": "Egnyte" },
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Hinjewadi",
-          "addressRegion": "Maharashtra, India",
-          "postalCode": "411057"
+          "addressLocality": "Pune",
+          "addressCountry": "IN"
         },
         "email": "manish_raj@outlook.com",
-        "image": "/images/me.jpg",
-        "jobTitle": "Fullstack developer",
-        "name": "Manish Raj",
-        "alumniOf": "University of Pune",
-        "birthPlace": "Bihar",
-        "birthDate": "1993",
-        "gender": "male",
-        "nationality": "Indian",
+        "image": "https://manishraj.dev/images/me.jpg",
+        "alumniOf": "Savitribai Phule Pune University",
         "url": "https://manishraj.dev",
         "sameAs": [
           "https://www.linkedin.com/in/manish-raj/",
-          "https://instagram.com/geek.manish",
-          "https://twitter.com/manishr41883690"
+          "https://github.com/androidfanatic",
+          "https://instagram.com/geek.manish"
         ]
       }
     </script>
