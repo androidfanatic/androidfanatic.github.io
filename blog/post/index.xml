@@ -6,17 +6,98 @@
     <description>Blog (Posts)</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
+    <managingEditor>manish_raj@outlook.com (Manish Raj)</managingEditor>
+    <webMaster>manish_raj@outlook.com (Manish Raj)</webMaster>
     <copyright> </copyright>
-    <lastBuildDate>Sun, 31 Oct 2021 00:03:37 +0530</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 04:00:00 +0530</lastBuildDate>
     
     <atom:link href="https://manishraj.dev/blog/post/index.xml" rel="self" type="application/rss+xml" />
     
     
     <item>
+      <title>How Gemini Diagnosed My Bike&#39;s Check Engine Light</title>
+      <link>https://manishraj.dev/blog/post/gemini-fixed-my-bike/</link>
+      <pubDate>Tue, 08 Dec 2026 04:00:00 +0530</pubDate>
+      <author>manish_raj@outlook.com (Manish Raj)</author>
+      <guid>https://manishraj.dev/blog/post/gemini-fixed-my-bike/</guid>
+      <description>&lt;p&gt;I mostly use AI at a desk. This time it helped with something off the screen: my motorbike&amp;rsquo;s check engine light. A phone video of the light and a chat with Gemini gave my local mechanic enough to fix it.&lt;/p&gt;
+&lt;p&gt;The check engine light on my Yamaha came on and stayed on. The bike rode normally otherwise.&lt;/p&gt;
+&lt;p&gt;&lt;img src=&#34;https://manishraj.dev/blog/img/yamaha-check-engine-light.png&#34; alt=&#34;Yamaha instrument cluster with the orange check engine light on the left&#34;&gt;
+&lt;em&gt;The orange engine icon on the left is the check engine light. Source: BikeWale.&lt;/em&gt;&lt;/p&gt;
+&lt;h2 id=&#34;the-mechanic-had-no-scanner&#34;&gt;The mechanic had no scanner&lt;/h2&gt;
+&lt;p&gt;I took the bike to my local mechanic and asked if he had an OBD scanner. He didn&amp;rsquo;t. Neighbourhood mechanics work on bikes from every manufacturer, and most of them don&amp;rsquo;t keep a scanner for each one.&lt;/p&gt;
+&lt;p&gt;He suggested the official service center. It&amp;rsquo;s far from where I live now, so going there would have cost me a day and a bigger bill.&lt;/p&gt;
+&lt;h2 id=&#34;asking-gemini&#34;&gt;Asking Gemini&lt;/h2&gt;
+&lt;p&gt;I asked Gemini about the light first. It told me that the bike can report the fault code itself by blinking the check engine light in a pattern, so a scanner isn&amp;rsquo;t needed to read it.&lt;/p&gt;
+&lt;p&gt;I filmed the light and uploaded the video. Gemini counted the flashes and read the code as 42, a vehicle speed sensor fault.&lt;/p&gt;
+&lt;p&gt;Fans of Douglas Adams will know 42 as the answer to life, the universe and everything. In my case it was the answer to a check engine light.&lt;/p&gt;
+&lt;p&gt;I went back to the same mechanic and asked him to replace the speed sensor on the front wheel. He did, and the light went off. Gemini had done the whole diagnosis.&lt;/p&gt;
+&lt;h2 id=&#34;the-technical-side&#34;&gt;The technical side&lt;/h2&gt;
+&lt;h3 id=&#34;what-the-light-means&#34;&gt;What the light means&lt;/h3&gt;
+&lt;p&gt;The check engine light is the MIL (Malfunction Indicator Lamp). On a fuel-injected bike, the ECU (Engine Control Unit) reads its sensors many times a second: throttle position, oxygen, intake air temperature and pressure, engine temperature, crank position and wheel speed. When a reading falls outside its expected range, the ECU stores a DTC (Diagnostic Trouble Code) and switches on the MIL.&lt;/p&gt;
+&lt;p&gt;OBD (On-Board Diagnostics) is the usual way to read that code. You plug a scanner into the bike and it shows the stored code. Bike manufacturers don&amp;rsquo;t use one common connector or protocol, which is why a general mechanic rarely has the right scanner.&lt;/p&gt;
+&lt;h3 id=&#34;blink-codes&#34;&gt;Blink codes&lt;/h3&gt;
+&lt;p&gt;My Yamaha can also flash the stored code on the MIL. While riding, the light stays on. On many Yamahas it blinks the code only when the bike is standing still, so film it then. The service manual lists the exact conditions for each model.&lt;/p&gt;
+&lt;table&gt;
+	&lt;thead&gt;
+			&lt;tr&gt;
+					&lt;th&gt;Signal&lt;/th&gt;
+					&lt;th&gt;Meaning&lt;/th&gt;
+			&lt;/tr&gt;
+	&lt;/thead&gt;
+	&lt;tbody&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Long flash&lt;/td&gt;
+					&lt;td&gt;10&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Short flash&lt;/td&gt;
+					&lt;td&gt;1&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Short pause&lt;/td&gt;
+					&lt;td&gt;separates the tens from the ones&lt;/td&gt;
+			&lt;/tr&gt;
+			&lt;tr&gt;
+					&lt;td&gt;Long pause&lt;/td&gt;
+					&lt;td&gt;the code is about to repeat&lt;/td&gt;
+			&lt;/tr&gt;
+	&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;p&gt;My bike flashed:&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;▬ ▬ ▬ ▬   (pause)   • •      →   4 × 10 + 2 × 1   =   42
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Yamaha&amp;rsquo;s service manual maps each code to a fault. Code 42 means the ECU isn&amp;rsquo;t getting a normal signal from the vehicle speed sensor.&lt;/p&gt;
+&lt;h3 id=&#34;why-i-filmed-it&#34;&gt;Why I filmed it&lt;/h3&gt;
+&lt;p&gt;Long and short flashes look similar on a small light, and it&amp;rsquo;s easy to lose count when the pattern repeats.&lt;/p&gt;
+&lt;p&gt;A phone records at about 30 frames per second, so a half-second flash spans roughly 15 frames. On video the difference between long and short flashes is easier to see, and you can rewatch it. Gemini told the long flashes from the short ones, counted them, and matched 42 to the right fault for this bike.&lt;/p&gt;
+&lt;p&gt;Video AI can miscount fast or similar-looking flashes, so rewatch the clip and count along yourself before buying parts.&lt;/p&gt;
+&lt;h3 id=&#34;why-a-wheel-sensor-turns-on-the-engine-light&#34;&gt;Why a wheel sensor turns on the engine light&lt;/h3&gt;
+&lt;p&gt;The sensor is on the wheel, but the ECU cross-checks its inputs. If the engine is revving and the bike is in gear and moving while the speed sensor reports nothing, one of those inputs is wrong. The ECU logs code 42 and turns on the MIL.&lt;/p&gt;
+&lt;p&gt;Common causes:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;A dead sensor (my case).&lt;/li&gt;
+&lt;li&gt;A broken or corroded wire or connector.&lt;/li&gt;
+&lt;li&gt;Dirt or metal debris between the sensor and the toothed ring it reads.&lt;/li&gt;
+&lt;li&gt;A bent or damaged ring.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id=&#34;clearing-the-light&#34;&gt;Clearing the light&lt;/h3&gt;
+&lt;p&gt;After a repair, the ECU checks the sensor again. A speed sensor only produces a signal when the wheel turns, so the warning clears once the bike moves and the ECU sees normal pulses. Mine went off after the new part was in.&lt;/p&gt;
+&lt;p&gt;The ECU still remembers the fault. On many Yamahas the old code stays stored as history until it&amp;rsquo;s cleared from diagnostic mode or with a scanner.&lt;/p&gt;
+&lt;h2 id=&#34;takeaways&#34;&gt;Takeaways&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;If the check engine light comes on, find out whether your bike reports blink codes before paying for a scanner or a trip to the service center.&lt;/li&gt;
+&lt;li&gt;Film the light rather than counting it live.&lt;/li&gt;
+&lt;li&gt;A wheel sensor can turn on the engine light even when the engine is fine.&lt;/li&gt;
+&lt;li&gt;AI that understands video is good at this kind of decoding. Count along yourself and check the code against your service manual before replacing parts.&lt;/li&gt;
+&lt;/ul&gt;
+</description>
+    </item>
+    
+    <item>
       <title>Blinking Lights with NodeMCU</title>
       <link>https://manishraj.dev/blog/post/blinking-lights/</link>
       <pubDate>Sun, 31 Oct 2021 00:03:37 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/blinking-lights/</guid>
       <description>&lt;p&gt;&lt;a href=&#34;https://en.wikipedia.org/wiki/Diwali&#34; target=&#34;_blank&#34;&gt;Diwali&lt;/a&gt;, the festival of lights, is around the corner so I decided to take the hardware box out and have some fun! In this blog post, we will setup a NodeMCU (v1.0) on a linux box and then use the digital pins of the NodeMCU to blink some led lights or rather led strips.&lt;/p&gt;
 &lt;figure style=&#34;width: 60%; margin: auto; display: block; margin-bottom: 8px;&#34;&gt;
@@ -70,24 +151,24 @@
 &lt;p&gt;Once connected, let&amp;rsquo;s begin programming. Start a new sketch with the following code:&lt;/p&gt;
 &lt;/li&gt;
 &lt;/ol&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// data 0 pin
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;#define LED D0
-&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;&lt;/span&gt;
-&lt;span style=&#34;color:#586e75&#34;&gt;// setup for digital write
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;void&lt;/span&gt; &lt;span style=&#34;color:#268bd2&#34;&gt;setup&lt;/span&gt;(&lt;span style=&#34;color:#dc322f&#34;&gt;void&lt;/span&gt;)
-{
-  pinMode(LED, OUTPUT);  
-}
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// turn the LED on and off
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;void&lt;/span&gt; &lt;span style=&#34;color:#268bd2&#34;&gt;loop&lt;/span&gt;()
-{
-  digitalWrite(LED, HIGH);
-  delay(random(&lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;1000&lt;/span&gt;)); &lt;span style=&#34;color:#586e75&#34;&gt;// random delay
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;  digitalWrite(LED, LOW);
-  delay(random(&lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;1000&lt;/span&gt;)); &lt;span style=&#34;color:#586e75&#34;&gt;// random delay
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;}
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start=&#34;6&#34;&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-c&#34; data-lang=&#34;c&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// data 0 pin
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;#define LED D0
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// setup for digital write
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;void&lt;/span&gt; &lt;span style=&#34;color:#268bd2&#34;&gt;setup&lt;/span&gt;(&lt;span style=&#34;color:#dc322f&#34;&gt;void&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;{
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;pinMode&lt;/span&gt;(LED, OUTPUT);  
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// turn the LED on and off
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;void&lt;/span&gt; &lt;span style=&#34;color:#268bd2&#34;&gt;loop&lt;/span&gt;()
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;{
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;digitalWrite&lt;/span&gt;(LED, HIGH);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;delay&lt;/span&gt;(&lt;span style=&#34;color:#268bd2&#34;&gt;random&lt;/span&gt;(&lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;1000&lt;/span&gt;)); &lt;span style=&#34;color:#586e75&#34;&gt;// random delay
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;digitalWrite&lt;/span&gt;(LED, LOW);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;delay&lt;/span&gt;(&lt;span style=&#34;color:#268bd2&#34;&gt;random&lt;/span&gt;(&lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;1000&lt;/span&gt;)); &lt;span style=&#34;color:#586e75&#34;&gt;// random delay
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;ol start=&#34;6&#34;&gt;
 &lt;li&gt;
 &lt;p&gt;Compile and burn the sketch to NodeMCU and this should set the &lt;code&gt;D0&lt;/code&gt; to high and low after random time intervals. To quickly debug this, I connected a LED to &lt;code&gt;D0&lt;/code&gt; and &lt;code&gt;GND&lt;/code&gt; using a pair of connecting wires.&lt;/p&gt;
 &lt;/li&gt;
@@ -123,7 +204,7 @@
       <title>Creating slim docker images for react apps</title>
       <link>https://manishraj.dev/blog/post/react-slim-builds/</link>
       <pubDate>Fri, 28 Feb 2020 00:21:37 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/react-slim-builds/</guid>
       <description>&lt;p&gt;In this blog post, we will create a slim, production ready docker image for a react application. This process is often termed as Dockerization or containerization in developer communities. Containerization helps create portable and reproducible builds of your application that are easy to ship and deploy to any compliant host environment.&lt;/p&gt;
 &lt;figure style=&#34;width: 40%; margin: auto; display: block; margin-bottom: 8px;&#34;&gt;
@@ -140,14 +221,14 @@
 &lt;p&gt;We want to ignore the &lt;code&gt;node_modules&lt;/code&gt; folder because we want to fetch npm dependencies again while building docker images instead of using existing dependencies on a developer&amp;rsquo;s machine. This ensures that correct dependencies are installed on the image.&lt;/p&gt;
 &lt;p&gt;We also want to ignore the &lt;code&gt;build&lt;/code&gt; folder which is something specific to react applications and it contains the generated application bundles. We want to create an application build within image and hence can ignore the local build folders.&lt;/p&gt;
 &lt;h4 id=&#34;dockerignore&#34;&gt;&lt;strong&gt;.dockerignore&lt;/strong&gt;&lt;/h4&gt;
-&lt;pre&gt;&lt;code&gt;node_modules
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;node_modules
 build
 &lt;/code&gt;&lt;/pre&gt;&lt;h3 id=&#34;create-a-dockerfile&#34;&gt;Create a Dockerfile&lt;/h3&gt;
 &lt;p&gt;Instructions for creating docker images are stored in a file called &lt;code&gt;Dockerfile&lt;/code&gt;. We are going to use multi-staged builds which means our Dockerfile will include two or more stages i.e. parts of the build process than can be discarded after producing some output.&lt;/p&gt;
 &lt;p&gt;For us, the first stage is going to be a node process that installs dependencies and then builds the react applications using something along the lines of &lt;code&gt;npm install &amp;amp;&amp;amp; npm run build&lt;/code&gt;. These instructions are pretty straightforward and React developers should feel right at home.&lt;/p&gt;
 &lt;p&gt;Let&amp;rsquo;s see how the first stage looks like in a Dockerfile:&lt;/p&gt;
 &lt;h4 id=&#34;dockerfile&#34;&gt;&lt;strong&gt;Dockerfile&lt;/strong&gt;&lt;/h4&gt;
-&lt;pre&gt;&lt;code&gt;# build
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;# build
 FROM node:10-alpine as build_stage
 WORKDIR /src
 COPY package.json .
@@ -160,18 +241,18 @@ RUN npm run build
 &lt;p&gt;After dependencies are installed, we make sure that the source code for the application is available to the build stage by copying current directory into the container. &lt;code&gt;.dockerignore&lt;/code&gt; also comes into play here. Instructions like &lt;code&gt;COPY . .&lt;/code&gt; use &lt;code&gt;.dockerignore&lt;/code&gt; to skip copying ignored files and folders into the container.&lt;/p&gt;
 &lt;p&gt;And finally we run the &lt;code&gt;npm run build&lt;/code&gt; command which creates the distribution bundle for our react application in the &lt;code&gt;build&lt;/code&gt; directory.&lt;/p&gt;
 &lt;p&gt;Next, let&amp;rsquo;s create the second stage of our multi-stage Dockerfile&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;# deploy
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;# deploy
 FROM nginx:stable-alpine as prod_stage
 COPY --from=build_stage /src/build /usr/share/nginx/html
 EXPOSE 80
-CMD [&amp;quot;nginx&amp;quot;, &amp;quot;-g&amp;quot;, &amp;quot;daemon off;&amp;quot;]
+CMD [&amp;#34;nginx&amp;#34;, &amp;#34;-g&amp;#34;, &amp;#34;daemon off;&amp;#34;]
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;We have used &lt;code&gt;nginx:stable-alpine&lt;/code&gt; as the base image for the next stage because this is the production stage that exposes our application to the web. The alpine variant makes sure we get super slim build images, which can reduce network bandwidth, docker repository storage costs and in some cases increase the performance of containers.&lt;/p&gt;
 &lt;p&gt;We copy the outcome of &lt;code&gt;build_stage&lt;/code&gt; i.e. our react application bundles into nginx&amp;rsquo;s html directory; then expose port 80 and setup a command to be executed when the container is spun off. At this point, the first stage i.e. &lt;code&gt;build_stage&lt;/code&gt; is discarded and the final docker image only includes whatever we did within the final stage i.e. the &lt;code&gt;prod_stage&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;And that&amp;rsquo;s it.&lt;/p&gt;
 &lt;p&gt;To build, run the docker build command:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;docker build -t react-starter-2020:latest .
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;docker build -t react-starter-2020:latest .
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;And to run the application:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;docker run -p 9090:80 react-starter-2020
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;docker run -p 9090:80 react-starter-2020
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;With that, we are able to build production ready docker image for our react application. The docker image size for me is &lt;code&gt;25.9 MB&lt;/code&gt;. This can vary depending on bundles sizes, assets etc. You can also checkout relevant sources on my Github - &lt;a href=&#34;https://github.com/androidfanatic/react-starter-2020&#34;&gt;https://github.com/androidfanatic/react-starter-2020&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Thanks for reading.&lt;/p&gt;
 </description>
@@ -181,7 +262,7 @@ CMD [&amp;quot;nginx&amp;quot;, &amp;quot;-g&amp;quot;, &amp;quot;daemon off;&am
       <title>Mapping My Ladakh Road Trip</title>
       <link>https://manishraj.dev/blog/post/mapping-my-ladakh-road-trip/</link>
       <pubDate>Wed, 21 Aug 2019 23:30:51 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/mapping-my-ladakh-road-trip/</guid>
       <description>&lt;p&gt;Back in May, I went on a week long road trip with two of my friends and we clicked a ton of photos along the way. The goal of this exercise is to visualize those photos on an interactive map.&lt;/p&gt;
 &lt;figure style=&#34;width: 75%; margin: auto; display: block; margin-bottom: 8px;&#34;&gt;
@@ -192,139 +273,139 @@ CMD [&amp;quot;nginx&amp;quot;, &amp;quot;-g&amp;quot;, &amp;quot;daemon off;&am
 &lt;/figure&gt;
 &lt;p&gt;I started by curating all the photos and dumping them in a directory. The next step is to write a nodejs script to process these files.&lt;/p&gt;
 &lt;p&gt;To begin with, we will lists all the files in target folder and filters out jpegs. This is done to discard any png or mp4 files in the folder.&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; allFiles &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; fs.readdirSync(path.join(__dirname, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;files&amp;#39;&lt;/span&gt;));
-&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; jpegs &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; allFiles.filter(file =&amp;gt; &lt;span style=&#34;color:#719e07&#34;&gt;/&lt;/span&gt;\.jpe&lt;span style=&#34;color:#719e07&#34;&gt;?&lt;/span&gt;g$&lt;span style=&#34;color:#719e07&#34;&gt;/&lt;/span&gt;i.test(file));
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Next we will parse data out of all the selected jpegs. Given the asynchronous nature of &lt;a href=&#34;https://github.com/gomfunkel/node-exif&#34; target=&#34;_blank&#34;&gt;EXIF&lt;/a&gt; data extraction, we will create an array of promises that we&amp;rsquo;d later resolve using &lt;code&gt;Promise.all()&lt;/code&gt; to get EXIF data of all these files in an array.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; allFiles &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; fs.readdirSync(path.join(__dirname, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;files&amp;#39;&lt;/span&gt;));
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; jpegs &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; allFiles.filter(file =&amp;gt; &lt;span style=&#34;color:#719e07&#34;&gt;/&lt;/span&gt;\.jpe&lt;span style=&#34;color:#719e07&#34;&gt;?&lt;/span&gt;g$&lt;span style=&#34;color:#719e07&#34;&gt;/&lt;/span&gt;i.test(file));
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Next we will parse data out of all the selected jpegs. Given the asynchronous nature of &lt;a href=&#34;https://github.com/gomfunkel/node-exif&#34; target=&#34;_blank&#34;&gt;EXIF&lt;/a&gt; data extraction, we will create an array of promises that we&amp;rsquo;d later resolve using &lt;code&gt;Promise.all()&lt;/code&gt; to get EXIF data of all these files in an array.&lt;/p&gt;
 &lt;p&gt;The result of these promises are structured in JSON format, that we&amp;rsquo;d then use to render the photos back on a map.&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// require ExifImage
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; ExifImage &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;exif&amp;#39;&lt;/span&gt;).ExifImage;
-
-&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; allPromises &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; jpegs.map(jpeg =&amp;gt; {
-  &lt;span style=&#34;color:#719e07&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Promise&lt;/span&gt;((resolve, reject) =&amp;gt; {
-    &lt;span style=&#34;color:#719e07&#34;&gt;try&lt;/span&gt; {
-      &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; filePath &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; path.join(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;files&amp;#39;&lt;/span&gt;, jpeg);
-      ExifImage({ image&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; filePath }, &lt;span style=&#34;color:#268bd2&#34;&gt;function&lt;/span&gt; (err, exifData) {
-        &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (err) { reject(err); }
-        &lt;span style=&#34;color:#719e07&#34;&gt;else&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (exifData &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; exifData.gps 
-          &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; exifData.gps.GPSLatitude
-        ) {
-          resolve({ jpeg, exifData });
-        } &lt;span style=&#34;color:#719e07&#34;&gt;else&lt;/span&gt; { resolve(); }
-      });
-    } &lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt; (err) { reject(err); }
-  });
-});
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;To add these images on a map, we also need to either host the images somewhere and add a link to the JSON or base64 encode the image, include the encoded image in the JSON structure and then serve them on the map using HTML data URLs.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// require ExifImage
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; ExifImage &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;exif&amp;#39;&lt;/span&gt;).ExifImage;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; allPromises &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; jpegs.map(jpeg =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#719e07&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Promise&lt;/span&gt;((resolve, reject) =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#719e07&#34;&gt;try&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; filePath &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; path.join(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;files&amp;#39;&lt;/span&gt;, jpeg);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      ExifImage({ image&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; filePath }, &lt;span style=&#34;color:#268bd2&#34;&gt;function&lt;/span&gt; (err, exifData) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (err) { reject(err); }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#719e07&#34;&gt;else&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (exifData &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; exifData.gps 
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; exifData.gps.GPSLatitude
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        ) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          resolve({ jpeg, exifData });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        } &lt;span style=&#34;color:#719e07&#34;&gt;else&lt;/span&gt; { resolve(); }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    } &lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt; (err) { reject(err); }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;});
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;To add these images on a map, we also need to either host the images somewhere and add a link to the JSON or base64 encode the image, include the encoded image in the JSON structure and then serve them on the map using HTML data URLs.&lt;/p&gt;
 &lt;p&gt;I picked the second approach because of its simplicity and used &lt;a href=&#34;https://www.npmjs.com/package/sharp&#34; target=&#34;_blank&#34; title=&#34;Sharp NPM module&#34;&gt;sharp&lt;/a&gt; npm module to do so.&lt;/p&gt;
 &lt;p&gt;Instead of storing encoded values of full size images, we will resize the images to a maximum of 180 pixels using sharp, which works well enough for the visualization.&lt;/p&gt;
 &lt;p&gt;I also used the command &lt;code&gt;mogrify -auto-orient *.jpg&lt;/code&gt; to auto orient some of the images in the folder that were oriented incorrectly but had the correct orientation information embedded in their exif data.&lt;/p&gt;
 &lt;p&gt;The modified script looks something like this:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// require sharp
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; sharp &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;sharp&amp;#39;&lt;/span&gt;);
-
-&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; allPromises &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; jpegs.map(jpeg =&amp;gt; {
-  &lt;span style=&#34;color:#719e07&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Promise&lt;/span&gt;((resolve, reject) =&amp;gt; {
-    &lt;span style=&#34;color:#719e07&#34;&gt;try&lt;/span&gt; {
-      &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; filePath &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; path.join(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;files&amp;#39;&lt;/span&gt;, jpeg);
-      ExifImage({ image&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; filePath }, &lt;span style=&#34;color:#268bd2&#34;&gt;function&lt;/span&gt; (err, exifData) {
-        &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (err) { reject(err); }
-        &lt;span style=&#34;color:#719e07&#34;&gt;else&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (exifData &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; exifData.gps &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; exifData.gps.GPSLatitude) {
-          sharp(filePath)
-            .resize(&lt;span style=&#34;color:#2aa198&#34;&gt;180&lt;/span&gt;)
-            .toBuffer()
-            .then(data =&amp;gt; {
-              resolve({
-                jpeg,
-                exifData,
-                img&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; data.toString(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;base64&amp;#39;&lt;/span&gt;)
-              });
-            }).&lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt;(reject);
-        } &lt;span style=&#34;color:#719e07&#34;&gt;else&lt;/span&gt; { resolve(); }
-      });
-    } &lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt; (err) { reject(err); }
-  });
-});
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Finally we need to wait for all the promises to resolve with an array containing exif information of all images. I used &lt;a href=&#34;https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all&#34; target=&#34;_blank&#34;&gt;&lt;code&gt;Promise.all()&lt;/code&gt;&lt;/a&gt; which does just that.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// require sharp
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; sharp &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;sharp&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; allPromises &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; jpegs.map(jpeg =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#719e07&#34;&gt;return&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Promise&lt;/span&gt;((resolve, reject) =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#719e07&#34;&gt;try&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; filePath &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; path.join(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;files&amp;#39;&lt;/span&gt;, jpeg);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      ExifImage({ image&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; filePath }, &lt;span style=&#34;color:#268bd2&#34;&gt;function&lt;/span&gt; (err, exifData) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (err) { reject(err); }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#719e07&#34;&gt;else&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (exifData &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; exifData.gps &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; exifData.gps.GPSLatitude) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          sharp(filePath)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            .resize(&lt;span style=&#34;color:#2aa198&#34;&gt;180&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            .toBuffer()
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            .then(data =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              resolve({
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                jpeg,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                exifData,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;                img&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; data.toString(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;base64&amp;#39;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            }).&lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt;(reject);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        } &lt;span style=&#34;color:#719e07&#34;&gt;else&lt;/span&gt; { resolve(); }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    } &lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt; (err) { reject(err); }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;});
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Finally we need to wait for all the promises to resolve with an array containing exif information of all images. I used &lt;a href=&#34;https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all&#34; target=&#34;_blank&#34;&gt;&lt;code&gt;Promise.all()&lt;/code&gt;&lt;/a&gt; which does just that.&lt;/p&gt;
 &lt;p&gt;I also wrote two helper functions to convert GPS data from Exif tags into latitude and longitude coordinates. I also used moment.js to parse the date-time of images and convert them into JavaScript timestamp. It worked out well with a bit of timezone correction.&lt;/p&gt;
 &lt;p&gt;After filtering the array to only include images that have meaningful GPS information
 and also sorting the result by timestamp, we have our final JSON ready to be served on a map.&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; moment &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;moment&amp;#39;&lt;/span&gt;);
-
-&lt;span style=&#34;color:#b58900&#34;&gt;Promise&lt;/span&gt;.all(allPromises).then(allExifData =&amp;gt; {
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; jpegWithCoords &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; allExifData
-    .filter(data =&amp;gt; data &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; data.jpeg &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; data.img)
-    .map(({ jpeg, exifData, img }) =&amp;gt; ({
-      jpeg,
-      coords&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; exifDataToLngLat(exifData.gps),
-      timestamp&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; moment(
-        exifData.exif.CreateDate,
-        &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;YYYY:MM:DD hh:mm:ss&amp;#34;&lt;/span&gt;
-      ),
-      img,
-    })).sort((a, b) =&amp;gt; a.timestamp &lt;span style=&#34;color:#719e07&#34;&gt;-&lt;/span&gt; b.timestamp);
-  &lt;span style=&#34;color:#586e75&#34;&gt;// write the file
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;  fs.writeFileSync(
-    path.join(__dirname, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;files&amp;#39;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;places.json&amp;#39;&lt;/span&gt;),
-    JSON.stringify(jpegWithCoords)
-  );
-}).&lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt;(console.error)
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Here are the two helper methods:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// convert degree, minutes, seconds
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; convertDMSToDD &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; (degrees, minutes, seconds, direction) =&amp;gt; {
-  &lt;span style=&#34;color:#268bd2&#34;&gt;let&lt;/span&gt; dd &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; degrees &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; (minutes &lt;span style=&#34;color:#719e07&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;60&lt;/span&gt;) &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; (seconds &lt;span style=&#34;color:#719e07&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;3600&lt;/span&gt;);
-  &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (direction &lt;span style=&#34;color:#719e07&#34;&gt;===&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;S&amp;#39;&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;||&lt;/span&gt; direction &lt;span style=&#34;color:#719e07&#34;&gt;===&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;W&amp;#39;&lt;/span&gt;) {
-    dd &lt;span style=&#34;color:#719e07&#34;&gt;*=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;;
-  }
-  &lt;span style=&#34;color:#719e07&#34;&gt;return&lt;/span&gt; dd;
-}
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// convert exif data to lngLat
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; exifDataToLngLat &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; (exifData) =&amp;gt; {
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; latDegree &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLatitude[&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;];
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; latMinute &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLatitude[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;];
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; latSecond &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLatitude[&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;];
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; latDirection &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLatitudeRef;
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lat &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; convertDMSToDD(latDegree, latMinute, latSecond, latDirection);
-
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lngDegree &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLongitude[&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;];
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lngMinute &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLongitude[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;];
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lngSecond &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLongitude[&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;];
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lngDirection &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLongitudeRef;
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lng &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; convertDMSToDD(lngDegree, lngMinute, lngSecond, lngDirection);
-  &lt;span style=&#34;color:#719e07&#34;&gt;return&lt;/span&gt; { lng, lat };
-};
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Once the JSON is ready, visualizing the data on map is pretty straightforward. Using &lt;a href=&#34;https://docs.mapbox.com/mapbox-gl-js/example/custom-marker-icons/&#34; target=&#34;_blank&#34;&gt;mapbox-gl-js&lt;/a&gt; and following snippet, we were able to visualize the data on maps.&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;fetch(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;places.json&amp;#39;&lt;/span&gt;).then(res =&amp;gt; res.json()).then(places =&amp;gt; {
-  places.forEach(place =&amp;gt; {
-    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; el &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
-    el.className &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;marker&amp;#39;&lt;/span&gt;;
-    el.innerText &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;📌&amp;#39;&lt;/span&gt;;
-    el.onclick &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; () =&amp;gt; {
-      &lt;span style=&#34;color:#268bd2&#34;&gt;let&lt;/span&gt; removed &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;false&lt;/span&gt;;
-      el.querySelectorAll(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;.imageElement&amp;#39;&lt;/span&gt;).forEach(elem =&amp;gt; {
-        removed &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;true&lt;/span&gt;;
-        elem.remove();
-      })
-      &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (&lt;span style=&#34;color:#719e07&#34;&gt;!&lt;/span&gt;removed) {
-        &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; imgEl &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
-
-        imgEl.className &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;imgElement&amp;#39;&lt;/span&gt;;
-        &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; img &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;img&amp;#39;&lt;/span&gt;);
-        img.src &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;data:image/jpg;base64,&amp;#39;&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; place.img;
-        &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; captionEl &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;p&amp;#39;&lt;/span&gt;);
-        captionEl.innerText &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Date&lt;/span&gt;(place.timestamp);
-
-        imgEl.appendChild(img);
-        imgEl.appendChild(captionEl);
-        el.appendChild(imgEl);
-      }
-    }
-    &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; mapboxgl.Marker(el)
-      .setLngLat(place.coords)
-      .addTo(map);
-  })
-}).&lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt;(console.error);
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;And here&amp;rsquo;s the final interactive map. Click on the pins to view photos and the time when they were taken.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; moment &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;moment&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Promise&lt;/span&gt;.all(allPromises).then(allExifData =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; jpegWithCoords &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; allExifData
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    .filter(data =&amp;gt; data &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; data.jpeg &lt;span style=&#34;color:#719e07&#34;&gt;&amp;amp;&amp;amp;&lt;/span&gt; data.img)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    .map(({ jpeg, exifData, img }) =&amp;gt; ({
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      jpeg,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      coords&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; exifDataToLngLat(exifData.gps),
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      timestamp&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; moment(
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        exifData.exif.CreateDate,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;YYYY:MM:DD hh:mm:ss&amp;#34;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      ),
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      img,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    })).sort((a, b) =&amp;gt; a.timestamp &lt;span style=&#34;color:#719e07&#34;&gt;-&lt;/span&gt; b.timestamp);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#586e75&#34;&gt;// write the file
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  fs.writeFileSync(
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    path.join(__dirname, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;files&amp;#39;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;places.json&amp;#39;&lt;/span&gt;),
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    JSON.stringify(jpegWithCoords)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  );
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}).&lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt;(console.error)
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Here are the two helper methods:&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// convert degree, minutes, seconds
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; convertDMSToDD &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; (degrees, minutes, seconds, direction) =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;let&lt;/span&gt; dd &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; degrees &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; (minutes &lt;span style=&#34;color:#719e07&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;60&lt;/span&gt;) &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; (seconds &lt;span style=&#34;color:#719e07&#34;&gt;/&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;3600&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (direction &lt;span style=&#34;color:#719e07&#34;&gt;===&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;S&amp;#39;&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;||&lt;/span&gt; direction &lt;span style=&#34;color:#719e07&#34;&gt;===&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;W&amp;#39;&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    dd &lt;span style=&#34;color:#719e07&#34;&gt;*=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;-&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#719e07&#34;&gt;return&lt;/span&gt; dd;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// convert exif data to lngLat
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; exifDataToLngLat &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; (exifData) =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; latDegree &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLatitude[&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; latMinute &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLatitude[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; latSecond &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLatitude[&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; latDirection &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLatitudeRef;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lat &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; convertDMSToDD(latDegree, latMinute, latSecond, latDirection);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lngDegree &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLongitude[&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lngMinute &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLongitude[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lngSecond &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLongitude[&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lngDirection &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; exifData.GPSLongitudeRef;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; lng &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; convertDMSToDD(lngDegree, lngMinute, lngSecond, lngDirection);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#719e07&#34;&gt;return&lt;/span&gt; { lng, lat };
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;};
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Once the JSON is ready, visualizing the data on map is pretty straightforward. Using &lt;a href=&#34;https://docs.mapbox.com/mapbox-gl-js/example/custom-marker-icons/&#34; target=&#34;_blank&#34;&gt;mapbox-gl-js&lt;/a&gt; and following snippet, we were able to visualize the data on maps.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;fetch(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;places.json&amp;#39;&lt;/span&gt;).then(res =&amp;gt; res.json()).then(places =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  places.forEach(place =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; el &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    el.className &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;marker&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    el.innerText &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;📌&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    el.onclick &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; () =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#268bd2&#34;&gt;let&lt;/span&gt; removed &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;false&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      el.querySelectorAll(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;.imageElement&amp;#39;&lt;/span&gt;).forEach(elem =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        removed &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;true&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        elem.remove();
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      })
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (&lt;span style=&#34;color:#719e07&#34;&gt;!&lt;/span&gt;removed) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; imgEl &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        imgEl.className &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;imgElement&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; img &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;img&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        img.src &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;data:image/jpg;base64,&amp;#39;&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; place.img;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; captionEl &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;p&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        captionEl.innerText &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Date&lt;/span&gt;(place.timestamp);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        imgEl.appendChild(img);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        imgEl.appendChild(captionEl);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        el.appendChild(imgEl);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; mapboxgl.Marker(el)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      .setLngLat(place.coords)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      .addTo(map);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  })
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}).&lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt;(console.error);
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;And here&amp;rsquo;s the final interactive map. Click on the pins to view photos and the time when they were taken.&lt;/p&gt;
 &lt;iframe src=&#34;https://manishraj.dev/blog/html/ladakh&#34; style=&#34;width: 640px; height: 320px; border: 0px; margin: auto; display: block;&#34;&gt;&lt;/iframe&gt;
 &lt;p style=&#34;margin-top: 4px;&#34;&gt;
   &lt;a href=&#34;https://manishraj.dev/blog/html/ladakh&#34; target=&#34;_blank&#34;&gt;&lt;strong&gt;Click here to view this map in fullscreen&lt;/strong&gt;&lt;/a&gt;
@@ -332,221 +413,221 @@ and also sorting the result by timestamp, we have our final JSON ready to be ser
 &lt;p&gt;In the end, I&amp;rsquo;d say it was a fun exercise for me to create this app and re-explore these vast cold deserts and picturesque locations, using random photos clicked throughout the road trip. I hope you enjoyed the write-up.&lt;/p&gt;
 &lt;hr &gt;
 &lt;p&gt;Here&amp;rsquo;s the HTML part of this app that renders the map and the pins on map.&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-html&#34; data-lang=&#34;html&#34;&gt;&lt;span style=&#34;color:#719e07&#34;&gt;&amp;lt;!DOCTYPE html&amp;gt;&lt;/span&gt;
-&amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;html&lt;/span&gt; lang&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;en&amp;#34;&lt;/span&gt;&amp;gt;
-&amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;head&lt;/span&gt;&amp;gt;
-  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;meta&lt;/span&gt; charset&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;utf-8&amp;#39;&lt;/span&gt; /&amp;gt;
-  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;title&lt;/span&gt;&amp;gt;Ladakh 2019&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;title&lt;/span&gt;&amp;gt;
-  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;meta&lt;/span&gt; name&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;viewport&amp;#39;&lt;/span&gt; content&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;initial-scale=1,maximum-scale=1&amp;#39;&lt;/span&gt;&amp;gt;
-  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;script&lt;/span&gt; src&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;https://api.tiles.mapbox.com/mapbox-gl-js/v1.2.1/mapbox-gl.js&amp;#39;&lt;/span&gt;&amp;gt;&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;script&lt;/span&gt;&amp;gt;
-  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;link&lt;/span&gt; href&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;https://api.tiles.mapbox.com/mapbox-gl-js/v1.2.1/mapbox-gl.css&amp;#39;&lt;/span&gt; rel&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;stylesheet&amp;#39;&lt;/span&gt; /&amp;gt;
-  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;style&lt;/span&gt;&amp;gt;
-    &lt;span style=&#34;color:#268bd2&#34;&gt;html&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;,&lt;/span&gt;
-    &lt;span style=&#34;color:#268bd2&#34;&gt;body&lt;/span&gt; {
-      &lt;span style=&#34;color:#719e07&#34;&gt;margin&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;padding&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;%&lt;/span&gt;;
-    }
-    #map {
-      &lt;span style=&#34;color:#719e07&#34;&gt;width&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;%&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;%&lt;/span&gt;;
-    }
-    .&lt;span style=&#34;color:#268bd2&#34;&gt;marker&lt;/span&gt; {
-      &lt;span style=&#34;color:#719e07&#34;&gt;width&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;12&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;12&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;line-height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;12&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;display&lt;/span&gt;: &lt;span style=&#34;color:#719e07&#34;&gt;grid&lt;/span&gt;;
-      place-items: &lt;span style=&#34;color:#cb4b16&#34;&gt;center&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;border-radius&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;50&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;%&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;font-size&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;16&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
-    }
-    .&lt;span style=&#34;color:#268bd2&#34;&gt;imgEl&lt;/span&gt; {
-      &lt;span style=&#34;color:#719e07&#34;&gt;position&lt;/span&gt;: &lt;span style=&#34;color:#cb4b16&#34;&gt;absolute&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;top&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;font-size&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;10&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;color&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;#fff&lt;/span&gt;;
-      &lt;span style=&#34;color:#719e07&#34;&gt;background&lt;/span&gt;: &lt;span style=&#34;color:#b58900&#34;&gt;rgba&lt;/span&gt;(&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;0.5&lt;/span&gt;);
-      &lt;span style=&#34;color:#719e07&#34;&gt;text-align&lt;/span&gt;: &lt;span style=&#34;color:#cb4b16&#34;&gt;center&lt;/span&gt;;
-    }
-    .&lt;span style=&#34;color:#268bd2&#34;&gt;imgEl&lt;/span&gt; &lt;span style=&#34;color:#268bd2&#34;&gt;img&lt;/span&gt; {
-      &lt;span style=&#34;color:#719e07&#34;&gt;max-height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;180&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
-    }
-  &amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;style&lt;/span&gt;&amp;gt;
-&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;head&lt;/span&gt;&amp;gt;
-&amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;body&lt;/span&gt;&amp;gt;
-  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;div&lt;/span&gt; id&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;map&amp;#39;&lt;/span&gt;&amp;gt;&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;div&lt;/span&gt;&amp;gt;
-  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;script&lt;/span&gt;&amp;gt;
-    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; base &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;http://13.126.70.198&amp;#39;&lt;/span&gt;;
-    mapboxgl.accessToken &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4M29iazA2Z2gycXA4N2pmbDZmangifQ.-g_vE53SD2WrJ6tFX7QHmA&amp;#39;&lt;/span&gt;;
-    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; map &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; mapboxgl.Map({
-      container&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;map&amp;#39;&lt;/span&gt;,
-      style&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;mapbox://styles/mapbox/dark-v10&amp;#39;&lt;/span&gt;,
-      zoom&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;,
-      maxZoom&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;20&lt;/span&gt;,
-      center&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;76.5762&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;33.7782&lt;/span&gt;],
-      attributionControl&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;false&lt;/span&gt;,
-    });
-    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; popup &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; mapboxgl.Popup();
-    map.on(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;load&amp;#39;&lt;/span&gt;, () =&amp;gt; {
-      fetch(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;places.json&amp;#39;&lt;/span&gt;).then(res =&amp;gt; res.json()).then(places =&amp;gt; {
-        places.forEach(place =&amp;gt; {
-          &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; el &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
-          el.className &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;marker&amp;#39;&lt;/span&gt;;
-          el.innerText &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;📌&amp;#39;&lt;/span&gt;;
-          el.onclick &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; () =&amp;gt; {
-            &lt;span style=&#34;color:#268bd2&#34;&gt;let&lt;/span&gt; removed &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;false&lt;/span&gt;;
-            el.querySelectorAll(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;.imgEl&amp;#39;&lt;/span&gt;).forEach(elem =&amp;gt; {
-              removed &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;true&lt;/span&gt;;
-              elem.remove();
-            })
-            &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (&lt;span style=&#34;color:#719e07&#34;&gt;!&lt;/span&gt;removed) {
-              &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; imgEl &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
-              imgEl.className &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;imgEl&amp;#39;&lt;/span&gt;;
-              &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; img &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;img&amp;#39;&lt;/span&gt;);
-              img.src &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;data:image/jpg;base64,&amp;#39;&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; place.img;
-              &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; captionEl &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
-              captionEl.innerText &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Date&lt;/span&gt;(place.timestamp).toLocaleString();
-              imgEl.appendChild(img);
-              imgEl.appendChild(captionEl);
-              el.appendChild(imgEl);
-            }
-          }
-          &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; mapboxgl.Marker(el)
-            .setLngLat(place.coords)
-            .addTo(map);
-        })
-      }).&lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt;(console.error);
-    });
-  &amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;script&lt;/span&gt;&amp;gt;
-&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;body&lt;/span&gt;&amp;gt;
-&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;html&lt;/span&gt;&amp;gt;
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description>
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-html&#34; data-lang=&#34;html&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;&amp;lt;!DOCTYPE html&amp;gt;&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;html&lt;/span&gt; lang&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;en&amp;#34;&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;head&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;meta&lt;/span&gt; charset&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;utf-8&amp;#39;&lt;/span&gt; /&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;title&lt;/span&gt;&amp;gt;Ladakh 2019&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;title&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;meta&lt;/span&gt; name&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;viewport&amp;#39;&lt;/span&gt; content&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;initial-scale=1,maximum-scale=1&amp;#39;&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;script&lt;/span&gt; src&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;https://api.tiles.mapbox.com/mapbox-gl-js/v1.2.1/mapbox-gl.js&amp;#39;&lt;/span&gt;&amp;gt;&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;script&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;link&lt;/span&gt; href&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;https://api.tiles.mapbox.com/mapbox-gl-js/v1.2.1/mapbox-gl.css&amp;#39;&lt;/span&gt; rel&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;stylesheet&amp;#39;&lt;/span&gt; /&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;style&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#268bd2&#34;&gt;html&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;,&lt;/span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#268bd2&#34;&gt;body&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;margin&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;padding&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;%&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    #map {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;width&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;%&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;100&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;%&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    .&lt;span style=&#34;color:#268bd2&#34;&gt;marker&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;width&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;12&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;12&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;line-height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;12&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;display&lt;/span&gt;: &lt;span style=&#34;color:#719e07&#34;&gt;grid&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;place-items&lt;/span&gt;: &lt;span style=&#34;color:#cb4b16&#34;&gt;center&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;border-radius&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;50&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;%&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;font-size&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;16&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    .&lt;span style=&#34;color:#268bd2&#34;&gt;imgEl&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;position&lt;/span&gt;: &lt;span style=&#34;color:#cb4b16&#34;&gt;absolute&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;top&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;font-size&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;10&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;color&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;#fff&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;background&lt;/span&gt;: &lt;span style=&#34;color:#b58900&#34;&gt;rgba&lt;/span&gt;(&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;0.5&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;text-align&lt;/span&gt;: &lt;span style=&#34;color:#cb4b16&#34;&gt;center&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    .&lt;span style=&#34;color:#268bd2&#34;&gt;imgEl&lt;/span&gt; &lt;span style=&#34;color:#268bd2&#34;&gt;img&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      &lt;span style=&#34;color:#719e07&#34;&gt;max-height&lt;/span&gt;: &lt;span style=&#34;color:#2aa198&#34;&gt;180&lt;/span&gt;&lt;span style=&#34;color:#dc322f&#34;&gt;px&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;style&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;head&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;body&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;div&lt;/span&gt; id&lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;map&amp;#39;&lt;/span&gt;&amp;gt;&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;div&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;&lt;span style=&#34;color:#268bd2&#34;&gt;script&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; base &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;http://13.126.70.198&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    mapboxgl.accessToken &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4M29iazA2Z2gycXA4N2pmbDZmangifQ.-g_vE53SD2WrJ6tFX7QHmA&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; map &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; mapboxgl.Map({
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      container&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;map&amp;#39;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      style&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;mapbox://styles/mapbox/dark-v10&amp;#39;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      zoom&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      maxZoom&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;20&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      center&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;76.5762&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;33.7782&lt;/span&gt;],
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      attributionControl&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;false&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; popup &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; mapboxgl.Popup();
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    map.on(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;load&amp;#39;&lt;/span&gt;, () =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      fetch(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;places.json&amp;#39;&lt;/span&gt;).then(res =&amp;gt; res.json()).then(places =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        places.forEach(place =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; el &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          el.className &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;marker&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          el.innerText &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;📌&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          el.onclick &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; () =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#268bd2&#34;&gt;let&lt;/span&gt; removed &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;false&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            el.querySelectorAll(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;.imgEl&amp;#39;&lt;/span&gt;).forEach(elem =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              removed &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;true&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              elem.remove();
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            })
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (&lt;span style=&#34;color:#719e07&#34;&gt;!&lt;/span&gt;removed) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; imgEl &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              imgEl.className &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;imgEl&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; img &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;img&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              img.src &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;data:image/jpg;base64,&amp;#39;&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; place.img;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; captionEl &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;document&lt;/span&gt;.createElement(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;div&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              captionEl.innerText &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Date&lt;/span&gt;(place.timestamp).toLocaleString();
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              imgEl.appendChild(img);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              imgEl.appendChild(captionEl);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;              el.appendChild(imgEl);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;          &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; mapboxgl.Marker(el)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            .setLngLat(place.coords)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;            .addTo(map);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;        })
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      }).&lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt;(console.error);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;script&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;body&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&amp;lt;/&lt;span style=&#34;color:#268bd2&#34;&gt;html&lt;/span&gt;&amp;gt;
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;</description>
     </item>
     
     <item>
       <title>A quick glimpse of what&#39;s new in ES10</title>
       <link>https://manishraj.dev/blog/post/a-quick-glimpse-of-whats-new-in-es10/</link>
       <pubDate>Wed, 27 Mar 2019 05:30:31 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/a-quick-glimpse-of-whats-new-in-es10/</guid>
       <description>&lt;p&gt;Here&amp;rsquo;s a quick glimpse of all the TS10 features, that are part of the spec and have already been shipped with the latest version of Chrome:&lt;/p&gt;
 &lt;ol&gt;
 &lt;li&gt;
 &lt;p&gt;Trim whitespaces only from start of a string&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;&amp;quot; My String &amp;quot;.trimStart()
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;&amp;#34; My String &amp;#34;.trimStart()
 
 // Produces:
-&amp;quot;My String &amp;quot;
+&amp;#34;My String &amp;#34;
 &lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Trim whitespaces only from end of a string:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;&amp;quot; My String &amp;quot;.trimEnd()
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;&amp;#34; My String &amp;#34;.trimEnd()
 
 // Produces:
-&amp;quot; My String&amp;quot;
+&amp;#34; My String&amp;#34;
 &lt;/code&gt;&lt;/pre&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Flatten an array:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;]]].flat()
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;]]
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;]]].flat()
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;]]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Flatten an array to depth of 2:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;], &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;7&lt;/span&gt; , &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]]].flat(&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;)
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;7&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;], &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;7&lt;/span&gt; , &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]]].flat(&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;7&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Flatten the whole array:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;], [
-  [[&lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;]],
-  [[[[&lt;span style=&#34;color:#2aa198&#34;&gt;7&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]], &lt;span style=&#34;color:#2aa198&#34;&gt;9&lt;/span&gt;]]
-]].flat(&lt;span style=&#34;color:#cb4b16&#34;&gt;Infinity&lt;/span&gt;)
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;7&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;9&lt;/span&gt;]
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;], [
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  [[&lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;]],
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  [[[[&lt;span style=&#34;color:#2aa198&#34;&gt;7&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]], &lt;span style=&#34;color:#2aa198&#34;&gt;9&lt;/span&gt;]]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;]].flat(&lt;span style=&#34;color:#cb4b16&#34;&gt;Infinity&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;5&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;7&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;9&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Create objects from array like representation of the object:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Object&lt;/span&gt;.fromEntries(
-  [
-    [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;key1&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;value&amp;#34;&lt;/span&gt;], 
-    [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;key2&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;37&lt;/span&gt;]
-  ]
-)
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Object&lt;/span&gt; { key1&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;value&amp;#34;&lt;/span&gt;, key2&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;37&lt;/span&gt; }
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Object&lt;/span&gt;.fromEntries(
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  [
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;key1&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;value&amp;#34;&lt;/span&gt;], 
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;key2&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;37&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  ]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Object&lt;/span&gt; { key1&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;value&amp;#34;&lt;/span&gt;, key2&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;37&lt;/span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Create objects from a map:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Object&lt;/span&gt;.fromEntries(
-  &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; Map([
-    [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;key1&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;value&amp;#34;&lt;/span&gt;], 
-    [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;key2&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;37&lt;/span&gt;]
-  ])
-)
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Object&lt;/span&gt; { key1&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;value&amp;#34;&lt;/span&gt;, key2&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;37&lt;/span&gt; }
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Object&lt;/span&gt;.fromEntries(
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; Map([
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;key1&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;value&amp;#34;&lt;/span&gt;], 
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;key2&amp;#34;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;37&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  ])
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Object&lt;/span&gt; { key1&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;value&amp;#34;&lt;/span&gt;, key2&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;37&lt;/span&gt; }
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Get symbol description from read-only property &lt;code&gt;.description&lt;/code&gt;:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; sym &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; Symbol(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;foo&amp;#39;&lt;/span&gt;);
-console.log(sym.description);
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Outputs:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;foo
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; sym &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; Symbol(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;foo&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(sym.description);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Outputs:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;foo
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Catch without the once-mandatory parameter in catch block:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#719e07&#34;&gt;try&lt;/span&gt; {
-  &lt;span style=&#34;color:#719e07&#34;&gt;throw&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Error&lt;/span&gt;(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;Some error&amp;#34;&lt;/span&gt;);
-} &lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt; {
-  console.log(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;An error occured&amp;#39;&lt;/span&gt;);
-}
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Outputs:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;An error occured
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;try&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#719e07&#34;&gt;throw&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;Error&lt;/span&gt;(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;Some error&amp;#34;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;} &lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  console.log(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;An error occured&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Outputs:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;An error occured
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Return source code of a function, verbatim, using &lt;code&gt;toString()&lt;/code&gt; method:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; fn &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; (param1, param2) =&amp;gt; {
-  console.log(param1, param2);
-}
-
-console.log(fn.toString())
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Outputs:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;(param1, param2) =&amp;gt; {
-  console.log(param1, param2);
-}
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; fn &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; (param1, param2) =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  console.log(param1, param2);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;console.log(fn.toString())
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Outputs:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;(param1, param2) =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  console.log(param1, param2);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Return all matches (and capturing group) of a string against given regular expression:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; regexp &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;RegExp&lt;/span&gt;(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;l&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;g&amp;#39;&lt;/span&gt;); 
-&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; str &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;Hello world&amp;#39;&lt;/span&gt;;
-&lt;span style=&#34;color:#268bd2&#34;&gt;let&lt;/span&gt; matches &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; str.matchAll(regexp);
-
-&lt;span style=&#34;color:#719e07&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; match &lt;span style=&#34;color:#719e07&#34;&gt;of&lt;/span&gt; matches) {
-  console.log(match); 
-}
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Outputs:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Array&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;l&amp;#34;&lt;/span&gt;]
-&lt;span style=&#34;color:#b58900&#34;&gt;Array&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;l&amp;#34;&lt;/span&gt;]
-&lt;span style=&#34;color:#b58900&#34;&gt;Array&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;l&amp;#34;&lt;/span&gt;]
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; regexp &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#b58900&#34;&gt;RegExp&lt;/span&gt;(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;l&amp;#39;&lt;/span&gt;,&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;g&amp;#39;&lt;/span&gt;); 
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; str &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;Hello world&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;let&lt;/span&gt; matches &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; str.matchAll(regexp);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;for&lt;/span&gt; (&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; match &lt;span style=&#34;color:#719e07&#34;&gt;of&lt;/span&gt; matches) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  console.log(match); 
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;}
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Outputs:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Array&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;l&amp;#34;&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Array&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;l&amp;#34;&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#b58900&#34;&gt;Array&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;l&amp;#34;&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Map then flatten the array using &lt;code&gt;flatMap&lt;/code&gt;&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;].flatMap(elem =&amp;gt; [elem &lt;span style=&#34;color:#719e07&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;])
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;].flatMap(elem =&amp;gt; [elem &lt;span style=&#34;color:#719e07&#34;&gt;*&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;])
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// Produces:
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;[&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;6&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h4 id=&#34;are-these-features-ready-to-be-used&#34;&gt;Are these features ready to be used?&lt;/h4&gt;
 &lt;p&gt;Well, some are and some are not. You can check for browser or nodejs compatibility by looking up features on MDN.&lt;/p&gt;
@@ -566,38 +647,38 @@ console.log(fn.toString())
       <title>Generate vector tiles with built-in postgis functions</title>
       <link>https://manishraj.dev/blog/post/generate_vector_tiles_built_in_postgis_functions/</link>
       <pubDate>Sun, 03 Feb 2019 02:30:47 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/generate_vector_tiles_built_in_postgis_functions/</guid>
       <description>&lt;p&gt;This blog post explores the possibility of generating, caching and serving vector tiles on the fly, from a PostgreSQL database, using built-in PostGIS functions &lt;a href=&#34;https://postgis.net/docs/ST_AsMVT.html&#34; target=&#34;_blank&#34;&gt;ST_AsMVT&lt;/a&gt; and  &lt;a href=&#34;https://postgis.net/docs/ST_MakeEnvelope.html&#34; target=&#34;_blank&#34;&gt;ST_MakeEnvelope&lt;/a&gt;.&lt;/p&gt;
 &lt;h3 id=&#34;1-setup-a-test-database&#34;&gt;1. Setup a test database&lt;/h3&gt;
 &lt;p&gt;Let us begin by firing off a db instance. We use docker for this because of its easily reproducible and disposable nature. We also use docker-compose because we want to be able to orchestrate multiple containers such as database, caching and other services. For now, we will get started with a single docker image which gives us a Postgres instance with PostGIS extension installed.&lt;/p&gt;
 &lt;p&gt;File: &lt;code&gt;docker-compose.yml&lt;/code&gt;&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;version: &#39;3&#39;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;version: &amp;#39;3&amp;#39;
 services:
   db:
     image: mdillon/postgis
     ports:
-      - &amp;quot;5432:5432&amp;quot;
+      - &amp;#34;5432:5432&amp;#34;
     environment:
-      - &amp;quot;POSTGRES_PASSWORD=pass&amp;quot;
+      - &amp;#34;POSTGRES_PASSWORD=pass&amp;#34;
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Note: The database password here is extremely simple. Make sure you use something more complex if running this code outside of local development environment.&lt;/p&gt;
 &lt;p&gt;To test the compose file, execute: &lt;code&gt;docker-compose config -q&lt;/code&gt; and to fire up the containers, run the command: &lt;code&gt;docker-compose up -d&lt;/code&gt;:&lt;/p&gt;
 &lt;h3 id=&#34;2-import-some-test-data&#34;&gt;2. Import some test data&lt;/h3&gt;
 &lt;p&gt;Now that we&amp;rsquo;ve a postgres instance up and running, we can begin importing some data.&lt;/p&gt;
 &lt;p&gt;Create a database and initialize the POSTGIS extension:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;docker-compose exec db psql -U postgres -c &#39;CREATE DATABASE roads&#39;
-docker-compose exec db psql -U postgres roads -c &#39;CREATE EXTENSION POSTGIS&#39;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;docker-compose exec db psql -U postgres -c &amp;#39;CREATE DATABASE roads&amp;#39;
+docker-compose exec db psql -U postgres roads -c &amp;#39;CREATE EXTENSION POSTGIS&amp;#39;
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;I exported road data of the Pune city, the city I live in, and hosted it on the github repo:&lt;/p&gt;
 &lt;p&gt;Download and extract test data &lt;sup&gt;[1]&lt;/sup&gt;:&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;wget https://github.com/androidfanatic/tiles_with_st_asmvt/raw/master/data/pune_roads.tar.gz
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;wget https://github.com/androidfanatic/tiles_with_st_asmvt/raw/master/data/pune_roads.tar.gz
 tar -xvf pune_roads.tar.gz
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;This will extract a GeoJSON file in the current directory. We want to be able to import this data into our database. In comes &lt;code&gt;GDAL&lt;/code&gt;. I call it the swiss-knife of GIS data. GDAL allows one to work with GIS datasets of all sizes and formats and offers wide variety of features for data translation. Head over to &lt;a href=&#34;https://www.gdal.org/&#34; target=&#34;_blank&#34;&gt;&lt;a href=&#34;https://www.gdal.org/&#34;&gt;https://www.gdal.org/&lt;/a&gt;&lt;/a&gt; for quick installation steps and to read more about it.&lt;/p&gt;
 &lt;p&gt;Once installed, we can begin importing the data from the GeoJSON file into our database with this simple one-liner:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;ogr2ogr -f &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;PostgreSQL&amp;#34;&lt;/span&gt; PG:&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;dbname=roads user=postgres host=localhost password=pass&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;\
-&lt;/span&gt;&lt;span style=&#34;color:#cb4b16&#34;&gt;&lt;/span&gt;  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;pune_roads.geojson&amp;#34;&lt;/span&gt; -nln pune_roads -append &lt;span style=&#34;color:#cb4b16&#34;&gt;\
-&lt;/span&gt;&lt;span style=&#34;color:#cb4b16&#34;&gt;&lt;/span&gt;  -t_srs &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;http://spatialreference.org/ref/epsg/4326/&amp;#34;&lt;/span&gt; -overwrite
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Let&amp;rsquo;s also verify that the data was imported.&lt;/p&gt;
-&lt;pre&gt;&lt;code&gt;docker-compose exec db psql -U postgres roads -c &amp;quot;SELECT COUNT(*) FROM pune_roads&amp;quot;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;ogr2ogr -f &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;PostgreSQL&amp;#34;&lt;/span&gt; PG:&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;dbname=roads user=postgres host=localhost password=pass&amp;#34;&lt;/span&gt; &lt;span style=&#34;color:#cb4b16&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;pune_roads.geojson&amp;#34;&lt;/span&gt; -nln pune_roads -append &lt;span style=&#34;color:#cb4b16&#34;&gt;\
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  -t_srs &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;http://spatialreference.org/ref/epsg/4326/&amp;#34;&lt;/span&gt; -overwrite
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Let&amp;rsquo;s also verify that the data was imported.&lt;/p&gt;
+&lt;pre tabindex=&#34;0&#34;&gt;&lt;code&gt;docker-compose exec db psql -U postgres roads -c &amp;#34;SELECT COUNT(*) FROM pune_roads&amp;#34;
 &lt;/code&gt;&lt;/pre&gt;&lt;p&gt;Now that we&amp;rsquo;ve the test database setup with some test data seeded in, let&amp;rsquo;s work on generting the vector tiles on the fly.&lt;/p&gt;
 &lt;h3 id=&#34;3-create-a-tile-service&#34;&gt;3. Create a tile service&lt;/h3&gt;
 &lt;p&gt;To display the data back, we begin by creating a HTTP service that returns vector tiles. To do so, we use a combination of ST_AsMVT, ST_AsMVTGeom and ST_MakeEnvelope functions provided by PostGIS.&lt;/p&gt;
@@ -605,72 +686,72 @@ tar -xvf pune_roads.tar.gz
 &lt;p&gt;The interesting bit here is the translation of &lt;code&gt;/z/x/y&lt;/code&gt; parameters to a bounding box that gets consumed by the function ST_MakeEnvelope(). We also set &lt;code&gt;clipping = True&lt;/code&gt; for the function ST_AsMVTGeom and select additional database columns (id, name and highway in this case) that get translated to feature properties.&lt;/p&gt;
 &lt;p&gt;These feature properties can be used for data-driven styling &lt;sup&gt;[3]&lt;/sup&gt;, displaying additional information on map and more.&lt;/p&gt;
 &lt;p&gt;File: &lt;code&gt;app.js&lt;/code&gt;&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// mercator
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; SphericalMercator &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;@mapbox/sphericalmercator&amp;#39;&lt;/span&gt;);
-&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; mercator &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; SphericalMercator({size&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;256&lt;/span&gt;});
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// database library
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; {Client} &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;pg&amp;#39;&lt;/span&gt;)
-&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; db &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; Client(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;postgres://postgres:pass@localhost:5432/roads&amp;#39;&lt;/span&gt;);
-db.connect();
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// http server
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; express &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;express&amp;#39;&lt;/span&gt;);
-&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; app &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; express();
-
-app.use(express.&lt;span style=&#34;color:#268bd2&#34;&gt;static&lt;/span&gt;(__dirname &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;/public&amp;#39;&lt;/span&gt;));
-
-&lt;span style=&#34;color:#586e75&#34;&gt;// route
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&lt;/span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; layerName &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;pune_roads&amp;#39;&lt;/span&gt;;
-app.get(&lt;span style=&#34;color:#586e75&#34;&gt;`/tiles/&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;layerName&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;/:z/:x/:y.mvt`&lt;/span&gt;, async (req, res) =&amp;gt; {
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; bbox &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; mercator.bbox(req.params.x, req.params.y, req.params.z, &lt;span style=&#34;color:#cb4b16&#34;&gt;false&lt;/span&gt;);
-  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; query &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#586e75&#34;&gt;`
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;      SELECT ST_AsMVT(q, &amp;#39;&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;layerName&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&amp;#39;, 4096, &amp;#39;geom&amp;#39;) FROM (
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;        SELECT 
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;          id, name, highway,
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;          ST_AsMVTGeom(
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            wkb_geometry,
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            ST_MakeEnvelope(&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;bbox[&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;]&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;, &lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;bbox[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;]&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;, &lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;bbox[&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;]&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;, &lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;bbox[&lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;]&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;, 4326),
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            4096,
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            256,
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            true
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;          ) geom FROM pune_roads WHERE highway IS NOT NULL
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;        ) q
-&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;    `&lt;/span&gt;;
-  &lt;span style=&#34;color:#719e07&#34;&gt;try&lt;/span&gt; {
-    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; tiles &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; await db.query(query);
-    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; tile &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; tiles.rows[&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;];
-    res.setHeader(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;Content-Type&amp;#39;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;application/x-protobuf&amp;#39;&lt;/span&gt;);
-    &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (tile.st_asmvt.length &lt;span style=&#34;color:#719e07&#34;&gt;===&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;) {
-      res.status(&lt;span style=&#34;color:#2aa198&#34;&gt;204&lt;/span&gt;);
-    }
-    res.send(tile.st_asmvt);
-  } &lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt; (err) {
-    res.status(&lt;span style=&#34;color:#2aa198&#34;&gt;404&lt;/span&gt;).send({ error&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; err.toString() });
-  }
-});
-
-app.listen(&lt;span style=&#34;color:#2aa198&#34;&gt;8080&lt;/span&gt;);
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;4-add-the-new-vector-layer&#34;&gt;4. Add the new vector layer&lt;/h3&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// mercator
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; SphericalMercator &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;@mapbox/sphericalmercator&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; mercator &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; SphericalMercator({size&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;256&lt;/span&gt;});
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// database library
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; {Client} &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;pg&amp;#39;&lt;/span&gt;)
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; db &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#719e07&#34;&gt;new&lt;/span&gt; Client(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;postgres://postgres:pass@localhost:5432/roads&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;db.connect();
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// http server
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; express &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; require(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;express&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; app &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; express();
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;app.use(express.&lt;span style=&#34;color:#268bd2&#34;&gt;static&lt;/span&gt;(__dirname &lt;span style=&#34;color:#719e07&#34;&gt;+&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;/public&amp;#39;&lt;/span&gt;));
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;// route
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; layerName &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;pune_roads&amp;#39;&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;app.get(&lt;span style=&#34;color:#586e75&#34;&gt;`/tiles/&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;layerName&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;/:z/:x/:y.mvt`&lt;/span&gt;, &lt;span style=&#34;color:#268bd2&#34;&gt;async&lt;/span&gt; (req, res) =&amp;gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; bbox &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; mercator.bbox(req.params.x, req.params.y, req.params.z, &lt;span style=&#34;color:#cb4b16&#34;&gt;false&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; query &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#586e75&#34;&gt;`
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;      SELECT ST_AsMVT(q, &amp;#39;&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;layerName&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;&amp;#39;, 4096, &amp;#39;geom&amp;#39;) FROM (
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;        SELECT 
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;          id, name, highway,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;          ST_AsMVTGeom(
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            wkb_geometry,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            ST_MakeEnvelope(&lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;bbox[&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;]&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;, &lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;bbox[&lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;]&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;, &lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;bbox[&lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;]&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;, &lt;/span&gt;&lt;span style=&#34;color:#2aa198&#34;&gt;${&lt;/span&gt;bbox[&lt;span style=&#34;color:#2aa198&#34;&gt;3&lt;/span&gt;]&lt;span style=&#34;color:#2aa198&#34;&gt;}&lt;/span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;, 4326),
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            4096,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            256,
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;            true
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;          ) geom FROM pune_roads WHERE highway IS NOT NULL
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;        ) q
+&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;&lt;span style=&#34;color:#586e75&#34;&gt;    `&lt;/span&gt;;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#719e07&#34;&gt;try&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; tiles &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; &lt;span style=&#34;color:#268bd2&#34;&gt;await&lt;/span&gt; db.query(query);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#268bd2&#34;&gt;const&lt;/span&gt; tile &lt;span style=&#34;color:#719e07&#34;&gt;=&lt;/span&gt; tiles.rows[&lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;];
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    res.setHeader(&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;Content-Type&amp;#39;&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;application/x-protobuf&amp;#39;&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#719e07&#34;&gt;if&lt;/span&gt; (tile.st_asmvt.length &lt;span style=&#34;color:#719e07&#34;&gt;===&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;      res.status(&lt;span style=&#34;color:#2aa198&#34;&gt;204&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    res.send(tile.st_asmvt);
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  } &lt;span style=&#34;color:#719e07&#34;&gt;catch&lt;/span&gt; (err) {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    res.status(&lt;span style=&#34;color:#2aa198&#34;&gt;404&lt;/span&gt;).send({ error&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; err.toString() });
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;});
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;app.listen(&lt;span style=&#34;color:#2aa198&#34;&gt;8080&lt;/span&gt;);
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;h3 id=&#34;4-add-the-new-vector-layer&#34;&gt;4. Add the new vector layer&lt;/h3&gt;
 &lt;p&gt;Let&amp;rsquo;s add the tile layer to the map. We used mapbox &lt;sup&gt;[4]&lt;/sup&gt; which is our web map of choice because of it&amp;rsquo;s performance, data-sets and robustness when it comes to configuring and styling the map.&lt;/p&gt;
 &lt;p&gt;Add the layer to map with this snippet:&lt;/p&gt;
-&lt;div class=&#34;highlight&#34;&gt;&lt;pre style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;map.addLayer({
-  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;id&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;road&amp;#34;&lt;/span&gt;,
-  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;source-layer&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;pune_roads&amp;#34;&lt;/span&gt;,
-  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;source&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; {
-    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;type&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;vector&amp;#34;&lt;/span&gt;,
-    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;tiles&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;http://localhost:8080/tiles/pune_roads/{z}/{x}/{y}.mvt&amp;#34;&lt;/span&gt;],
-    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;tolerance&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;,
-  },
-  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;type&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;line&amp;#34;&lt;/span&gt;,
-  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;paint&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; {
-    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;line-color&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;orangered&amp;#34;&lt;/span&gt;,
-    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;line-width&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;step&amp;#39;&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;zoom&amp;#39;&lt;/span&gt;], &lt;span style=&#34;color:#2aa198&#34;&gt;0.4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;14&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;16&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;18&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;20&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]
-  }
-});
-&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;At this point, you should be able to see road data being rendered on the map.&lt;/p&gt;
+&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;&#34;&gt;&lt;code class=&#34;language-js&#34; data-lang=&#34;js&#34;&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;map.addLayer({
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;id&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;road&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;source-layer&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;pune_roads&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;source&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;type&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;vector&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;tiles&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;http://localhost:8080/tiles/pune_roads/{z}/{x}/{y}.mvt&amp;#34;&lt;/span&gt;],
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;tolerance&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;0&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  },
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;type&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;line&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;paint&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; {
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;line-color&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;orangered&amp;#34;&lt;/span&gt;,
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;    &lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#34;line-width&amp;#34;&lt;/span&gt;&lt;span style=&#34;color:#719e07&#34;&gt;:&lt;/span&gt; [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;step&amp;#39;&lt;/span&gt;, [&lt;span style=&#34;color:#2aa198&#34;&gt;&amp;#39;zoom&amp;#39;&lt;/span&gt;], &lt;span style=&#34;color:#2aa198&#34;&gt;0.4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;14&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;1&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;16&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;2&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;18&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;4&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;20&lt;/span&gt;, &lt;span style=&#34;color:#2aa198&#34;&gt;8&lt;/span&gt;]
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;  }
+&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex;&#34;&gt;&lt;span&gt;});
+&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;At this point, you should be able to see road data being rendered on the map.&lt;/p&gt;
 &lt;center&gt;
-&lt;p&gt;&lt;img src=&#34;https://raw.githubusercontent.com/androidfanatic/tiles_with_st_asmvt/master/img/img3.png&#34; style=&#34;max-width: 100%;&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;https://raw.githubusercontent.com/androidfanatic/tiles_with_st_asmvt/master/img/img3.png&#34; style=&#34;max-width: 100%;&#34; /&gt;
 &lt;/center&gt;
 &lt;p&gt;Next steps to work on and explore:&lt;/p&gt;
 &lt;ul&gt;
@@ -690,13 +771,13 @@ app.listen(&lt;span style=&#34;color:#2aa198&#34;&gt;8080&lt;/span&gt;);
       <title>Setting up Slash commands for Slack workspace</title>
       <link>https://manishraj.dev/blog/post/slash-commands-for-slack-workspace/</link>
       <pubDate>Thu, 12 Oct 2017 22:11:46 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/slash-commands-for-slack-workspace/</guid>
       <description>&lt;p&gt;Slack has become one of the most popular chat and collaboration tool in software industry. Slack offers all kinds of custom integration, third party apps and a huge scope for automation of trivial every tasks.&lt;/p&gt;
 &lt;p&gt;In this post, we will try to set up a slash command &lt;code&gt;/hello&lt;/code&gt; for our slack workspace that makes a request to a REST API and displays response back on the slack channel.&lt;/p&gt;
 &lt;p&gt;The REST API can then trigger other APIs, automate something trivial like initiating a project build or even book an uber.&lt;/p&gt;
 &lt;p&gt;Here&amp;rsquo;s how the slash command is supposed to works once we&amp;rsquo;re done with setup:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://manishraj.dev/blog/img/10/slash_command_output.gif&#34; style=&#34;width:100%; display: block; margin: auto;&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;https://manishraj.dev/blog/img/10/slash_command_output.gif&#34; style=&#34;width:100%; display: block; margin: auto;&#34; /&gt;
 &lt;div style=&#34;font-size: 12px; text-align: center&#34;&gt;Figure: Invoking slash command&lt;/div&gt;
 &lt;p&gt;Alright, let&amp;rsquo;s get started.&lt;/p&gt;
 &lt;h3 id=&#34;deploy-api-service&#34;&gt;Deploy API service&lt;/h3&gt;
@@ -710,11 +791,11 @@ app.listen(&lt;span style=&#34;color:#2aa198&#34;&gt;8080&lt;/span&gt;);
 &lt;p&gt;If you don&amp;rsquo;t already have a workspace on slack, signing up for one is very easy and quick.&lt;/p&gt;
 &lt;p&gt;Once you&amp;rsquo;re inside the workspace, click on workspace name on top left and go to: &lt;strong&gt;Workspace Settings&lt;/strong&gt; &amp;gt; &lt;strong&gt;Configure App&lt;/strong&gt; &amp;gt; &lt;strong&gt;Browse the App Directory&lt;/strong&gt;.&lt;/p&gt;
 &lt;p&gt;Search for &amp;ldquo;&lt;strong&gt;Slash Commands&lt;/strong&gt;&amp;rdquo; and click on it.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://manishraj.dev/blog/img/10/slash_command_search.png&#34; style=&#34;width:100%; display: block; margin: auto;&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;https://manishraj.dev/blog/img/10/slash_command_search.png&#34; style=&#34;width:100%; display: block; margin: auto;&#34; /&gt;
 &lt;div style=&#34;font-size: 12px; text-align: center&#34;&gt;Figure: Slash Commands for slack&lt;/div&gt;
 &lt;p&gt;Add a new config for &amp;ldquo;slash commands&amp;rdquo; app based on your API specs such as url endpoint, request method, slash command name etc.&lt;/p&gt;
 &lt;p&gt;For me, config looks something like this:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://manishraj.dev/blog/img/10/slash_commands_config.png&#34; style=&#34;width:100%&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;https://manishraj.dev/blog/img/10/slash_commands_config.png&#34; style=&#34;width:100%&#34; /&gt;
 &lt;div style=&#34;font-size: 12px; text-align: center&#34;&gt;Figure: Configurations for slash command&lt;/div&gt;
 &lt;p&gt;Make sure to get the HTTP URL and request method right. Slack also displays a randomly generated token which can be used to verify and accept requests to your API originating only from slack.&lt;/p&gt;
 &lt;p&gt;Click on save integration and go back to any channel to test if the slash command works.&lt;/p&gt;
@@ -726,7 +807,7 @@ app.listen(&lt;span style=&#34;color:#2aa198&#34;&gt;8080&lt;/span&gt;);
       <title>WebVR With A-Frame</title>
       <link>https://manishraj.dev/blog/post/webvr-with-aframe/</link>
       <pubDate>Sat, 23 Sep 2017 13:41:37 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/webvr-with-aframe/</guid>
       <description>&lt;h2 id=&#34;webvr&#34;&gt;WebVR&lt;/h2&gt;
 &lt;p&gt;WebVR is an emerging technology that enables virtual reality experience to be delivered and experienced from within a web browser. WebVR is mostly composed of experimental Javascript APIs supported by browsers such as Firefox and Chrome and VR headsets such as Oculus Rift, Google Daydream etc.&lt;/p&gt;
@@ -867,16 +948,14 @@ window.addEventListener(&#39;load&#39;, function() {
         document.querySelector(&#34;#inspector_vid&#34;).play();
     }
  });
-&lt;/script&gt;&lt;blockquote&gt;
-&lt;/blockquote&gt;
-</description>
+&lt;/script&gt;</description>
     </item>
     
     <item>
       <title>Træfik, reverse proxy, HTTPs and more</title>
       <link>https://manishraj.dev/blog/post/traefix_reverse_proxy_https_and_more/</link>
       <pubDate>Mon, 11 Sep 2017 00:43:32 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/traefix_reverse_proxy_https_and_more/</guid>
       <description>&lt;p&gt;I stumbled upon &lt;a href=&#34;https://traefik.io/&#34;&gt;Træfik&lt;/a&gt; last week while working with a client. It is a lightweight, robust HTTP reverse proxy and load balancer.&lt;/p&gt;
 &lt;p&gt;Træfik is simple enough to get started with, within minutes and offers a variety of features such as:&lt;/p&gt;
@@ -891,7 +970,7 @@ window.addEventListener(&#39;load&#39;, function() {
 &lt;li&gt;Cluster mode for high availability.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;To sum it all up, Træfik is a great tool to serve and manage multiple micro-services or web applications while ensuring high availability, fast speed and continuous deployment.&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://manishraj.dev/blog/img/09/traefik_architecture.png&#34; style=&#34;max-width: 80%; display: block; margin: auto;&#34; &gt;&lt;/p&gt;
+&lt;img src=&#34;https://manishraj.dev/blog/img/09/traefik_architecture.png&#34; style=&#34;max-width: 80%; display: block; margin: auto;&#34; &gt;
 &lt;center&gt;&amp;copy; https://traefik.io/&lt;/center&gt;
 &lt;p&gt;To demonstrate the robustness and simplicity of traefik, we will try to setup two services with reverse proxy and SSL support. We will host the services on different subdomain on a local machine.&lt;/p&gt;
 &lt;h3 id=&#34;what-are-we-aiming-for&#34;&gt;What are we aiming for?&lt;/h3&gt;
@@ -973,7 +1052,7 @@ window.addEventListener(&#39;load&#39;, function() {
 &lt;p&gt;Makes traefik.toml file available to container.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;Makes cert/key available to container. Note that &lt;a href=&#34;#toml&#34;&gt;&lt;code&gt;traefik.toml&lt;/code&gt;&lt;/a&gt; points to this location for SSL cert/key.&lt;/p&gt;
+&lt;p&gt;Makes cert/key available to container. Note that &lt;a href=&#34;https://manishraj.dev/blog/post/traefix_reverse_proxy_https_and_more/#toml&#34;&gt;&lt;code&gt;traefik.toml&lt;/code&gt;&lt;/a&gt; points to this location for SSL cert/key.&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;Makes docker.sock file available to container. This is how traefik automatically picks up and publishes new containers. For different back-ends, traefik supports other kinds of discovery including REST api.&lt;/p&gt;
@@ -993,7 +1072,7 @@ window.addEventListener(&#39;load&#39;, function() {
 &lt;p&gt;The run command:&lt;/p&gt;
 &lt;ul&gt;
 &lt;li&gt;
-&lt;p&gt;&amp;ndash;name: names the container &lt;code&gt;nextcloud&lt;/code&gt;. Traefik uses container name and the domain specified in &lt;a href=&#34;#toml&#34;&gt;&lt;code&gt;traefik.toml&lt;/code&gt;&lt;/a&gt; file to come up with subdomain for the container. In this case, the subdomain where nextcloud gets served is &lt;code&gt;nextcloud.docker.localhost&lt;/code&gt;&lt;/p&gt;
+&lt;p&gt;&amp;ndash;name: names the container &lt;code&gt;nextcloud&lt;/code&gt;. Traefik uses container name and the domain specified in &lt;a href=&#34;https://manishraj.dev/blog/post/traefix_reverse_proxy_https_and_more/#toml&#34;&gt;&lt;code&gt;traefik.toml&lt;/code&gt;&lt;/a&gt; file to come up with subdomain for the container. In this case, the subdomain where nextcloud gets served is &lt;code&gt;nextcloud.docker.localhost&lt;/code&gt;&lt;/p&gt;
 &lt;/li&gt;
 &lt;li&gt;
 &lt;p&gt;&amp;ndash;label: Tags port 80 to be used by traefik for routing. By default, traefik will try to get the first port exposed by container and try to route http/https traffic to it.&lt;/p&gt;
@@ -1056,7 +1135,7 @@ window.addEventListener(&#39;load&#39;, function() {
       <title>Puppeteer - quick start guide</title>
       <link>https://manishraj.dev/blog/post/puppeteer-quick-start/</link>
       <pubDate>Fri, 01 Sep 2017 13:43:32 +0530</pubDate>
-      
+      <author>manish_raj@outlook.com (Manish Raj)</author>
       <guid>https://manishraj.dev/blog/post/puppeteer-quick-start/</guid>
       <description>&lt;h1 id=&#34;puppeteer-quick-start-guide&#34;&gt;Puppeteer: quick start guide&lt;/h1&gt;
 &lt;p&gt;The team behind Google chrome has recently released &lt;a target=&#34;_blank&#34; href=&#34;https://github.com/GoogleChrome/puppeteer&#34;&gt;puppeteer&lt;/a&gt;, a nodejs library for controlling &lt;a href=&#34;https://developers.google.com/web/updates/2017/04/headless-chrome&#34; target=&#34;_blank&#34;&gt;Chrome headless&lt;/a&gt;. Chrome headless was first shipped with Chrome v59 and has been a huge success with browser automation and testing  community.&lt;/p&gt;
@@ -1096,7 +1175,7 @@ npm i puppeteer --save
 &lt;pre&gt;&lt;code&gt;node example.js
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;&lt;strong&gt;Output:&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://manishraj.dev/blog/img/09/puppeteer_load_example_com.gif&#34; style=&#34;max-width: 80%; margin: auto; display: block;&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;https://manishraj.dev/blog/img/09/puppeteer_load_example_com.gif&#34; style=&#34;max-width: 80%; margin: auto; display: block;&#34; /&gt;
 &lt;p&gt;If everything goes well, you should be able to see a new chromium window pop up and load &lt;code&gt;www.example.com&lt;/code&gt;.&lt;/p&gt;
 &lt;p&gt;Notice how we commented out &lt;code&gt;browser.close()&lt;/code&gt; and set headless to false.&lt;/p&gt;
 &lt;ul&gt;
@@ -1139,7 +1218,7 @@ npm i puppeteer --save
 &lt;pre&gt;&lt;code&gt;node cats.js
 &lt;/code&gt;&lt;/pre&gt;
 &lt;p&gt;&lt;strong&gt;Output&lt;/strong&gt;:&lt;/p&gt;
-&lt;p&gt;&lt;img src=&#34;https://manishraj.dev/blog/img/09/puppeteer_cat_gifs.gif&#34; style=&#34;max-width: 80%; margin: auto; display: block;&#34; /&gt;&lt;/p&gt;
+&lt;img src=&#34;https://manishraj.dev/blog/img/09/puppeteer_cat_gifs.gif&#34; style=&#34;max-width: 80%; margin: auto; display: block;&#34; /&gt;
 &lt;p&gt;We just added a few function calls - &lt;code&gt;page.focus&lt;/code&gt;, &lt;code&gt;page.type&lt;/code&gt;, &lt;code&gt;page.press&lt;/code&gt; and got some cats in return. Sweet!&lt;/p&gt;
 &lt;h3 id=&#34;so-how-exactly-did-we-look-up-cats&#34;&gt;So how exactly did we look up cats?&lt;/h3&gt;
 &lt;ol&gt;
@@ -1164,7 +1243,7 @@ npm i puppeteer --save
  &lt;/a&gt;
 &lt;/li&gt;
 &lt;li&gt;
-&lt;p&gt;Now that search box is in focus, all we need to do is type &amp;lsquo;cats gif&amp;rsquo; and press &amp;lsquo;enter&amp;rsquo; which puppeteer provides simple APIs for.&lt;/p&gt;
+&lt;p&gt;Now that search box is in focus, all we need to do is type &amp;lsquo;cats gif&amp;rsquo; and press &amp;rsquo;enter&amp;rsquo; which puppeteer provides simple APIs for.&lt;/p&gt;
 &lt;pre&gt;&lt;code&gt; // Type some stuff
  await page.type(&#39;cat gifs&#39;);
  // Press enter

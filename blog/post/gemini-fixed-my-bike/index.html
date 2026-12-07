@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+        
+<meta charset="utf-8">
+<meta name="HandheldFriendly" content="True">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer-when-downgrade">
+
+<title>How Gemini Diagnosed My Bike&#39;s Check Engine Light  - Blog</title>
+<meta name="description" content="">
+
+<link rel="alternate" type="application/rss+xml" title="RSS" href="https://manishraj.dev/blog/rss/">
+
+<link rel="icon" type="image/x-icon" href="https://manishraj.dev/blog/favicon.ico">
+<link rel="apple-touch-icon-precomposed" href="https://manishraj.dev/blog/favicon.png">
+
+<link rel="stylesheet" href="https://manishraj.dev/blog/css/style.css?rnd=1796686034" />
+
+<meta property="og:url" content="https://manishraj.dev/blog/post/gemini-fixed-my-bike/">
+	<meta property="og:site_name" content="Blog">
+	<meta property="og:title" content="How Gemini Diagnosed My Bike&#39;s Check Engine Light">
+	<meta property="og:description" content="I mostly use AI at a desk. This time it helped with something off the screen: my motorbike’s check engine light. A phone video of the light and a chat with Gemini gave my local mechanic enough to fix it.
+The check engine light on my Yamaha came on and stayed on. The bike rode normally otherwise.
+The orange engine icon on the left is the check engine light. Source: BikeWale.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2026-12-08T04:00:00+05:30">
+		<meta property="article:modified_time" content="2026-12-08T04:00:00+05:30">
+
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="How Gemini Diagnosed My Bike&#39;s Check Engine Light">
+	<meta name="twitter:description" content="I mostly use AI at a desk. This time it helped with something off the screen: my motorbike’s check engine light. A phone video of the light and a chat with Gemini gave my local mechanic enough to fix it.
+The check engine light on my Yamaha came on and stayed on. The bike rode normally otherwise.
+The orange engine icon on the left is the check engine light. Source: BikeWale.">
+			<meta name="twitter:site" content="@manishr41883690">
+
+
+
+
+
+
+    
+</head>
+<body>
+    <div class="container">
+        <header> 
+            
+                <h1 class="site-header">
+    <a href="https://manishraj.dev/blog/">Blog</a>
+</h1>
+<nav>
+    
+    
+    <a class="" href="https://manishraj.dev/" title="">Home</a>
+    
+    <a class="" href="https://manishraj.dev/blog/post/" title="">Posts</a>
+    
+</nav>
+
+            
+        </header>
+        <main>
+            
+
+    <article class="post">
+        <header>
+            <h1>How Gemini Diagnosed My Bike&#39;s Check Engine Light</h1>
+        </header>
+        <div class="content">
+            <p>I mostly use AI at a desk. This time it helped with something off the screen: my motorbike&rsquo;s check engine light. A phone video of the light and a chat with Gemini gave my local mechanic enough to fix it.</p>
+<p>The check engine light on my Yamaha came on and stayed on. The bike rode normally otherwise.</p>
+<p><img src="https://manishraj.dev/blog/img/yamaha-check-engine-light.png" alt="Yamaha instrument cluster with the orange check engine light on the left">
+<em>The orange engine icon on the left is the check engine light. Source: BikeWale.</em></p>
+<h2 id="the-mechanic-had-no-scanner">The mechanic had no scanner</h2>
+<p>I took the bike to my local mechanic and asked if he had an OBD scanner. He didn&rsquo;t. Neighbourhood mechanics work on bikes from every manufacturer, and most of them don&rsquo;t keep a scanner for each one.</p>
+<p>He suggested the official service center. It&rsquo;s far from where I live now, so going there would have cost me a day and a bigger bill.</p>
+<h2 id="asking-gemini">Asking Gemini</h2>
+<p>I asked Gemini about the light first. It told me that the bike can report the fault code itself by blinking the check engine light in a pattern, so a scanner isn&rsquo;t needed to read it.</p>
+<p>I filmed the light and uploaded the video. Gemini counted the flashes and read the code as 42, a vehicle speed sensor fault.</p>
+<p>Fans of Douglas Adams will know 42 as the answer to life, the universe and everything. In my case it was the answer to a check engine light.</p>
+<p>I went back to the same mechanic and asked him to replace the speed sensor on the front wheel. He did, and the light went off. Gemini had done the whole diagnosis.</p>
+<h2 id="the-technical-side">The technical side</h2>
+<h3 id="what-the-light-means">What the light means</h3>
+<p>The check engine light is the MIL (Malfunction Indicator Lamp). On a fuel-injected bike, the ECU (Engine Control Unit) reads its sensors many times a second: throttle position, oxygen, intake air temperature and pressure, engine temperature, crank position and wheel speed. When a reading falls outside its expected range, the ECU stores a DTC (Diagnostic Trouble Code) and switches on the MIL.</p>
+<p>OBD (On-Board Diagnostics) is the usual way to read that code. You plug a scanner into the bike and it shows the stored code. Bike manufacturers don&rsquo;t use one common connector or protocol, which is why a general mechanic rarely has the right scanner.</p>
+<h3 id="blink-codes">Blink codes</h3>
+<p>My Yamaha can also flash the stored code on the MIL. While riding, the light stays on. On many Yamahas it blinks the code only when the bike is standing still, so film it then. The service manual lists the exact conditions for each model.</p>
+<table>
+	<thead>
+			<tr>
+					<th>Signal</th>
+					<th>Meaning</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>Long flash</td>
+					<td>10</td>
+			</tr>
+			<tr>
+					<td>Short flash</td>
+					<td>1</td>
+			</tr>
+			<tr>
+					<td>Short pause</td>
+					<td>separates the tens from the ones</td>
+			</tr>
+			<tr>
+					<td>Long pause</td>
+					<td>the code is about to repeat</td>
+			</tr>
+	</tbody>
+</table>
+<p>My bike flashed:</p>
+<pre tabindex="0"><code>▬ ▬ ▬ ▬   (pause)   • •      →   4 × 10 + 2 × 1   =   42
+</code></pre><p>Yamaha&rsquo;s service manual maps each code to a fault. Code 42 means the ECU isn&rsquo;t getting a normal signal from the vehicle speed sensor.</p>
+<h3 id="why-i-filmed-it">Why I filmed it</h3>
+<p>Long and short flashes look similar on a small light, and it&rsquo;s easy to lose count when the pattern repeats.</p>
+<p>A phone records at about 30 frames per second, so a half-second flash spans roughly 15 frames. On video the difference between long and short flashes is easier to see, and you can rewatch it. Gemini told the long flashes from the short ones, counted them, and matched 42 to the right fault for this bike.</p>
+<p>Video AI can miscount fast or similar-looking flashes, so rewatch the clip and count along yourself before buying parts.</p>
+<h3 id="why-a-wheel-sensor-turns-on-the-engine-light">Why a wheel sensor turns on the engine light</h3>
+<p>The sensor is on the wheel, but the ECU cross-checks its inputs. If the engine is revving and the bike is in gear and moving while the speed sensor reports nothing, one of those inputs is wrong. The ECU logs code 42 and turns on the MIL.</p>
+<p>Common causes:</p>
+<ul>
+<li>A dead sensor (my case).</li>
+<li>A broken or corroded wire or connector.</li>
+<li>Dirt or metal debris between the sensor and the toothed ring it reads.</li>
+<li>A bent or damaged ring.</li>
+</ul>
+<h3 id="clearing-the-light">Clearing the light</h3>
+<p>After a repair, the ECU checks the sensor again. A speed sensor only produces a signal when the wheel turns, so the warning clears once the bike moves and the ECU sees normal pulses. Mine went off after the new part was in.</p>
+<p>The ECU still remembers the fault. On many Yamahas the old code stays stored as history until it&rsquo;s cleared from diagnostic mode or with a scanner.</p>
+<h2 id="takeaways">Takeaways</h2>
+<ul>
+<li>If the check engine light comes on, find out whether your bike reports blink codes before paying for a scanner or a trip to the service center.</li>
+<li>Film the light rather than counting it live.</li>
+<li>A wheel sensor can turn on the engine light even when the engine is fine.</li>
+<li>AI that understands video is good at this kind of decoding. Count along yourself and check the code against your service manual before replacing parts.</li>
+</ul>
+
+        </div>
+        <div class="article-info">
+    
+        <div class="article-date">2026-12-08</div>
+    
+    <div class="article-taxonomies">
+        
+            
+    </div>
+</div>
+    </article>
+    
+
+
+        </main>
+        <footer>
+            
+                <p>© 2026<br>
+Powered by <a target="_blank" href="https://gohugo.io/">Hugo</a>, theme <a target="_blank" href="https://github.com/mitrichius/hugo-theme-anubis">Anubis</a>.
+</p>
+            
+        </footer>
+    </div>
+</body>
+</html>

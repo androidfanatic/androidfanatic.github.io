@@ -16,20 +16,25 @@
 <link rel="icon" type="image/x-icon" href="https://manishraj.dev/blog/favicon.ico">
 <link rel="apple-touch-icon-precomposed" href="https://manishraj.dev/blog/favicon.png">
 
-<link rel="stylesheet" href="https://manishraj.dev/blog/css/style.css?rnd=1635667156" />
+<link rel="stylesheet" href="https://manishraj.dev/blog/css/style.css?rnd=1796686034" />
 
-<meta property="og:title" content="Creating slim docker images for react apps" />
-<meta property="og:description" content="In this blog post, we will create a slim, production ready docker image for a react application. This process is often termed as Dockerization or containerization in developer communities. Containerization helps create portable and reproducible builds of your application that are easy to ship and deploy to any compliant host environment.
-Containerizing a React app   To do so, we will leverage multi-staged docker builds and to keep the image size smaller, we will use alpine variant of popular docker images." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://manishraj.dev/blog/post/react-slim-builds/" />
-<meta property="article:published_time" content="2020-02-28T00:21:37+05:30" />
-<meta property="article:modified_time" content="2020-02-28T00:21:37+05:30" />
+<meta property="og:url" content="https://manishraj.dev/blog/post/react-slim-builds/">
+	<meta property="og:site_name" content="Blog">
+	<meta property="og:title" content="Creating slim docker images for react apps">
+	<meta property="og:description" content="In this blog post, we will create a slim, production ready docker image for a react application. This process is often termed as Dockerization or containerization in developer communities. Containerization helps create portable and reproducible builds of your application that are easy to ship and deploy to any compliant host environment.
+Containerizing a React app To do so, we will leverage multi-staged docker builds and to keep the image size smaller, we will use alpine variant of popular docker images.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2020-02-28T00:21:37+05:30">
+		<meta property="article:modified_time" content="2020-02-28T00:21:37+05:30">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Creating slim docker images for react apps"/>
-<meta name="twitter:description" content="In this blog post, we will create a slim, production ready docker image for a react application. This process is often termed as Dockerization or containerization in developer communities. Containerization helps create portable and reproducible builds of your application that are easy to ship and deploy to any compliant host environment.
-Containerizing a React app   To do so, we will leverage multi-staged docker builds and to keep the image size smaller, we will use alpine variant of popular docker images."/>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Creating slim docker images for react apps">
+	<meta name="twitter:description" content="In this blog post, we will create a slim, production ready docker image for a react application. This process is often termed as Dockerization or containerization in developer communities. Containerization helps create portable and reproducible builds of your application that are easy to ship and deploy to any compliant host environment.
+Containerizing a React app To do so, we will leverage multi-staged docker builds and to keep the image size smaller, we will use alpine variant of popular docker images.">
+			<meta name="twitter:site" content="@manishr41883690">
 
 
 
@@ -79,14 +84,14 @@ Containerizing a React app   To do so, we will leverage multi-staged docker buil
 <p>We want to ignore the <code>node_modules</code> folder because we want to fetch npm dependencies again while building docker images instead of using existing dependencies on a developer&rsquo;s machine. This ensures that correct dependencies are installed on the image.</p>
 <p>We also want to ignore the <code>build</code> folder which is something specific to react applications and it contains the generated application bundles. We want to create an application build within image and hence can ignore the local build folders.</p>
 <h4 id="dockerignore"><strong>.dockerignore</strong></h4>
-<pre><code>node_modules
+<pre tabindex="0"><code>node_modules
 build
 </code></pre><h3 id="create-a-dockerfile">Create a Dockerfile</h3>
 <p>Instructions for creating docker images are stored in a file called <code>Dockerfile</code>. We are going to use multi-staged builds which means our Dockerfile will include two or more stages i.e. parts of the build process than can be discarded after producing some output.</p>
 <p>For us, the first stage is going to be a node process that installs dependencies and then builds the react applications using something along the lines of <code>npm install &amp;&amp; npm run build</code>. These instructions are pretty straightforward and React developers should feel right at home.</p>
 <p>Let&rsquo;s see how the first stage looks like in a Dockerfile:</p>
 <h4 id="dockerfile"><strong>Dockerfile</strong></h4>
-<pre><code># build
+<pre tabindex="0"><code># build
 FROM node:10-alpine as build_stage
 WORKDIR /src
 COPY package.json .
@@ -99,18 +104,18 @@ RUN npm run build
 <p>After dependencies are installed, we make sure that the source code for the application is available to the build stage by copying current directory into the container. <code>.dockerignore</code> also comes into play here. Instructions like <code>COPY . .</code> use <code>.dockerignore</code> to skip copying ignored files and folders into the container.</p>
 <p>And finally we run the <code>npm run build</code> command which creates the distribution bundle for our react application in the <code>build</code> directory.</p>
 <p>Next, let&rsquo;s create the second stage of our multi-stage Dockerfile</p>
-<pre><code># deploy
+<pre tabindex="0"><code># deploy
 FROM nginx:stable-alpine as prod_stage
 COPY --from=build_stage /src/build /usr/share/nginx/html
 EXPOSE 80
-CMD [&quot;nginx&quot;, &quot;-g&quot;, &quot;daemon off;&quot;]
+CMD [&#34;nginx&#34;, &#34;-g&#34;, &#34;daemon off;&#34;]
 </code></pre><p>We have used <code>nginx:stable-alpine</code> as the base image for the next stage because this is the production stage that exposes our application to the web. The alpine variant makes sure we get super slim build images, which can reduce network bandwidth, docker repository storage costs and in some cases increase the performance of containers.</p>
 <p>We copy the outcome of <code>build_stage</code> i.e. our react application bundles into nginx&rsquo;s html directory; then expose port 80 and setup a command to be executed when the container is spun off. At this point, the first stage i.e. <code>build_stage</code> is discarded and the final docker image only includes whatever we did within the final stage i.e. the <code>prod_stage</code>.</p>
 <p>And that&rsquo;s it.</p>
 <p>To build, run the docker build command:</p>
-<pre><code>docker build -t react-starter-2020:latest .
+<pre tabindex="0"><code>docker build -t react-starter-2020:latest .
 </code></pre><p>And to run the application:</p>
-<pre><code>docker run -p 9090:80 react-starter-2020
+<pre tabindex="0"><code>docker run -p 9090:80 react-starter-2020
 </code></pre><p>With that, we are able to build production ready docker image for our react application. The docker image size for me is <code>25.9 MB</code>. This can vary depending on bundles sizes, assets etc. You can also checkout relevant sources on my Github - <a href="https://github.com/androidfanatic/react-starter-2020">https://github.com/androidfanatic/react-starter-2020</a>.</p>
 <p>Thanks for reading.</p>
 
@@ -131,7 +136,7 @@ CMD [&quot;nginx&quot;, &quot;-g&quot;, &quot;daemon off;&quot;]
         </main>
         <footer>
             
-                <p>© 2021<br>
+                <p>© 2026<br>
 Powered by <a target="_blank" href="https://gohugo.io/">Hugo</a>, theme <a target="_blank" href="https://github.com/mitrichius/hugo-theme-anubis">Anubis</a>.
 </p>
             

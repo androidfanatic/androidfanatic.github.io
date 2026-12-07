@@ -16,26 +16,49 @@
 <link rel="icon" type="image/x-icon" href="https://manishraj.dev/blog/favicon.ico">
 <link rel="apple-touch-icon-precomposed" href="https://manishraj.dev/blog/favicon.png">
 
-<link rel="stylesheet" href="https://manishraj.dev/blog/css/style.css?rnd=1635667156" />
+<link rel="stylesheet" href="https://manishraj.dev/blog/css/style.css?rnd=1796686034" />
 
-<meta property="og:title" content="A quick glimpse of what&#39;s new in ES10" />
-<meta property="og:description" content="Here&rsquo;s a quick glimpse of all the TS10 features, that are part of the spec and have already been shipped with the latest version of Chrome:
-  Trim whitespaces only from start of a string
-&quot; My String &quot;.trimStart() // Produces: &quot;My String &quot;   Trim whitespaces only from end of a string:
-&quot; My String &quot;.trimEnd() // Produces: &quot; My String&quot;   Flatten an array:
-[1, 2, 3, [4, [5, 6]]]." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://manishraj.dev/blog/post/a-quick-glimpse-of-whats-new-in-es10/" />
-<meta property="article:published_time" content="2019-03-27T05:30:31+05:30" />
-<meta property="article:modified_time" content="2019-03-27T05:30:31+05:30" />
+<meta property="og:url" content="https://manishraj.dev/blog/post/a-quick-glimpse-of-whats-new-in-es10/">
+	<meta property="og:site_name" content="Blog">
+	<meta property="og:title" content="A quick glimpse of what&#39;s new in ES10">
+	<meta property="og:description" content="Here’s a quick glimpse of all the TS10 features, that are part of the spec and have already been shipped with the latest version of Chrome:
+Trim whitespaces only from start of a string
+&#34; My String &#34;.trimStart() // Produces: &#34;My String &#34; Trim whitespaces only from end of a string:
+&#34; My String &#34;.trimEnd() // Produces: &#34; My String&#34; Flatten an array:
+[1, 2, 3, [4, [5, 6]]].flat() // Produces: [1, 2, 3, 4, [5, 6]] Flatten an array to depth of 2:
+[1, [2, 3], 4, 5, [6, [7 , 8]]].flat(2) // Produces: [1, 2, 3, 4, 5, 6, 7, 8] Flatten the whole array:
+[1, 2, [3], [ [[4, 5, 6]], [[[[7, 8]], 9]] ]].flat(Infinity) // Produces: [1, 2, 3, 4, 5, 6, 7, 8, 9] Create objects from array like representation of the object:
+Object.fromEntries( [ [&#34;key1&#34;, &#34;value&#34;], [&#34;key2&#34;, 37] ] ) // Produces: Object { key1: &#34;value&#34;, key2: 37 } Create objects from a map:
+Object.fromEntries( new Map([ [&#34;key1&#34;, &#34;value&#34;], [&#34;key2&#34;, 37] ]) ) // Produces: Object { key1: &#34;value&#34;, key2: 37 } Get symbol description from read-only property .description:
+const sym = Symbol(&#39;foo&#39;); console.log(sym.description); // Outputs: foo Catch without the once-mandatory parameter in catch block:
+try { throw new Error(&#34;Some error&#34;); } catch { console.log(&#39;An error occured&#39;); } // Outputs: An error occured Return source code of a function, verbatim, using toString() method:
+const fn = (param1, param2) =&gt; { console.log(param1, param2); } console.log(fn.toString()) // Outputs: (param1, param2) =&gt; { console.log(param1, param2); } Return all matches (and capturing group) of a string against given regular expression:
+const regexp = RegExp(&#39;l&#39;,&#39;g&#39;); const str = &#39;Hello world&#39;; let matches = str.matchAll(regexp); for (const match of matches) { console.log(match); } // Outputs: Array [&#34;l&#34;] Array [&#34;l&#34;] Array [&#34;l&#34;] Map then flatten the array using flatMap
+[1, 2, 3, 4].flatMap(elem =&gt; [elem * 2]) // Produces: [2, 4, 6, 8]">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2019-03-27T05:30:31+05:30">
+		<meta property="article:modified_time" content="2019-03-27T05:30:31+05:30">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="A quick glimpse of what&#39;s new in ES10"/>
-<meta name="twitter:description" content="Here&rsquo;s a quick glimpse of all the TS10 features, that are part of the spec and have already been shipped with the latest version of Chrome:
-  Trim whitespaces only from start of a string
-&quot; My String &quot;.trimStart() // Produces: &quot;My String &quot;   Trim whitespaces only from end of a string:
-&quot; My String &quot;.trimEnd() // Produces: &quot; My String&quot;   Flatten an array:
-[1, 2, 3, [4, [5, 6]]]."/>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="A quick glimpse of what&#39;s new in ES10">
+	<meta name="twitter:description" content="Here’s a quick glimpse of all the TS10 features, that are part of the spec and have already been shipped with the latest version of Chrome:
+Trim whitespaces only from start of a string
+&#34; My String &#34;.trimStart() // Produces: &#34;My String &#34; Trim whitespaces only from end of a string:
+&#34; My String &#34;.trimEnd() // Produces: &#34; My String&#34; Flatten an array:
+[1, 2, 3, [4, [5, 6]]].flat() // Produces: [1, 2, 3, 4, [5, 6]] Flatten an array to depth of 2:
+[1, [2, 3], 4, 5, [6, [7 , 8]]].flat(2) // Produces: [1, 2, 3, 4, 5, 6, 7, 8] Flatten the whole array:
+[1, 2, [3], [ [[4, 5, 6]], [[[[7, 8]], 9]] ]].flat(Infinity) // Produces: [1, 2, 3, 4, 5, 6, 7, 8, 9] Create objects from array like representation of the object:
+Object.fromEntries( [ [&#34;key1&#34;, &#34;value&#34;], [&#34;key2&#34;, 37] ] ) // Produces: Object { key1: &#34;value&#34;, key2: 37 } Create objects from a map:
+Object.fromEntries( new Map([ [&#34;key1&#34;, &#34;value&#34;], [&#34;key2&#34;, 37] ]) ) // Produces: Object { key1: &#34;value&#34;, key2: 37 } Get symbol description from read-only property .description:
+const sym = Symbol(&#39;foo&#39;); console.log(sym.description); // Outputs: foo Catch without the once-mandatory parameter in catch block:
+try { throw new Error(&#34;Some error&#34;); } catch { console.log(&#39;An error occured&#39;); } // Outputs: An error occured Return source code of a function, verbatim, using toString() method:
+const fn = (param1, param2) =&gt; { console.log(param1, param2); } console.log(fn.toString()) // Outputs: (param1, param2) =&gt; { console.log(param1, param2); } Return all matches (and capturing group) of a string against given regular expression:
+const regexp = RegExp(&#39;l&#39;,&#39;g&#39;); const str = &#39;Hello world&#39;; let matches = str.matchAll(regexp); for (const match of matches) { console.log(match); } // Outputs: Array [&#34;l&#34;] Array [&#34;l&#34;] Array [&#34;l&#34;] Map then flatten the array using flatMap
+[1, 2, 3, 4].flatMap(elem =&gt; [elem * 2]) // Produces: [2, 4, 6, 8]">
+			<meta name="twitter:site" content="@manishr41883690">
 
 
 
@@ -74,120 +97,120 @@
 <ol>
 <li>
 <p>Trim whitespaces only from start of a string</p>
-<pre><code>&quot; My String &quot;.trimStart()
+<pre tabindex="0"><code>&#34; My String &#34;.trimStart()
 
 // Produces:
-&quot;My String &quot;
+&#34;My String &#34;
 </code></pre></li>
 <li>
 <p>Trim whitespaces only from end of a string:</p>
-<pre><code>&quot; My String &quot;.trimEnd()
+<pre tabindex="0"><code>&#34; My String &#34;.trimEnd()
 
 // Produces:
-&quot; My String&quot;
+&#34; My String&#34;
 </code></pre></li>
 <li>
 <p>Flatten an array:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js">[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, [<span style="color:#2aa198">4</span>, [<span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>]]].flat()
-
-<span style="color:#586e75">// Produces:
-</span><span style="color:#586e75"></span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, <span style="color:#2aa198">4</span>, [<span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>]]
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, [<span style="color:#2aa198">4</span>, [<span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>]]].flat()
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Produces:
+</span></span></span><span style="display:flex;"><span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, <span style="color:#2aa198">4</span>, [<span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>]]
+</span></span></code></pre></div></li>
 <li>
 <p>Flatten an array to depth of 2:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js">[<span style="color:#2aa198">1</span>, [<span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>], <span style="color:#2aa198">4</span>, <span style="color:#2aa198">5</span>, [<span style="color:#2aa198">6</span>, [<span style="color:#2aa198">7</span> , <span style="color:#2aa198">8</span>]]].flat(<span style="color:#2aa198">2</span>)
-
-<span style="color:#586e75">// Produces:
-</span><span style="color:#586e75"></span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, <span style="color:#2aa198">4</span>, <span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>, <span style="color:#2aa198">7</span>, <span style="color:#2aa198">8</span>]
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span>[<span style="color:#2aa198">1</span>, [<span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>], <span style="color:#2aa198">4</span>, <span style="color:#2aa198">5</span>, [<span style="color:#2aa198">6</span>, [<span style="color:#2aa198">7</span> , <span style="color:#2aa198">8</span>]]].flat(<span style="color:#2aa198">2</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Produces:
+</span></span></span><span style="display:flex;"><span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, <span style="color:#2aa198">4</span>, <span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>, <span style="color:#2aa198">7</span>, <span style="color:#2aa198">8</span>]
+</span></span></code></pre></div></li>
 <li>
 <p>Flatten the whole array:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js">[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, [<span style="color:#2aa198">3</span>], [
-  [[<span style="color:#2aa198">4</span>, <span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>]],
-  [[[[<span style="color:#2aa198">7</span>, <span style="color:#2aa198">8</span>]], <span style="color:#2aa198">9</span>]]
-]].flat(<span style="color:#cb4b16">Infinity</span>)
-
-<span style="color:#586e75">// Produces:
-</span><span style="color:#586e75"></span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, <span style="color:#2aa198">4</span>, <span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>, <span style="color:#2aa198">7</span>, <span style="color:#2aa198">8</span>, <span style="color:#2aa198">9</span>]
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, [<span style="color:#2aa198">3</span>], [
+</span></span><span style="display:flex;"><span>  [[<span style="color:#2aa198">4</span>, <span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>]],
+</span></span><span style="display:flex;"><span>  [[[[<span style="color:#2aa198">7</span>, <span style="color:#2aa198">8</span>]], <span style="color:#2aa198">9</span>]]
+</span></span><span style="display:flex;"><span>]].flat(<span style="color:#cb4b16">Infinity</span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Produces:
+</span></span></span><span style="display:flex;"><span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, <span style="color:#2aa198">4</span>, <span style="color:#2aa198">5</span>, <span style="color:#2aa198">6</span>, <span style="color:#2aa198">7</span>, <span style="color:#2aa198">8</span>, <span style="color:#2aa198">9</span>]
+</span></span></code></pre></div></li>
 <li>
 <p>Create objects from array like representation of the object:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#b58900">Object</span>.fromEntries(
-  [
-    [<span style="color:#2aa198">&#34;key1&#34;</span>, <span style="color:#2aa198">&#34;value&#34;</span>], 
-    [<span style="color:#2aa198">&#34;key2&#34;</span>, <span style="color:#2aa198">37</span>]
-  ]
-)
-
-<span style="color:#586e75">// Produces:
-</span><span style="color:#586e75"></span><span style="color:#b58900">Object</span> { key1<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;value&#34;</span>, key2<span style="color:#719e07">:</span> <span style="color:#2aa198">37</span> }
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#b58900">Object</span>.fromEntries(
+</span></span><span style="display:flex;"><span>  [
+</span></span><span style="display:flex;"><span>    [<span style="color:#2aa198">&#34;key1&#34;</span>, <span style="color:#2aa198">&#34;value&#34;</span>], 
+</span></span><span style="display:flex;"><span>    [<span style="color:#2aa198">&#34;key2&#34;</span>, <span style="color:#2aa198">37</span>]
+</span></span><span style="display:flex;"><span>  ]
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Produces:
+</span></span></span><span style="display:flex;"><span><span style="color:#b58900">Object</span> { key1<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;value&#34;</span>, key2<span style="color:#719e07">:</span> <span style="color:#2aa198">37</span> }
+</span></span></code></pre></div></li>
 <li>
 <p>Create objects from a map:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#b58900">Object</span>.fromEntries(
-  <span style="color:#719e07">new</span> Map([
-    [<span style="color:#2aa198">&#34;key1&#34;</span>, <span style="color:#2aa198">&#34;value&#34;</span>], 
-    [<span style="color:#2aa198">&#34;key2&#34;</span>, <span style="color:#2aa198">37</span>]
-  ])
-)
-
-<span style="color:#586e75">// Produces:
-</span><span style="color:#586e75"></span><span style="color:#b58900">Object</span> { key1<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;value&#34;</span>, key2<span style="color:#719e07">:</span> <span style="color:#2aa198">37</span> }
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#b58900">Object</span>.fromEntries(
+</span></span><span style="display:flex;"><span>  <span style="color:#719e07">new</span> Map([
+</span></span><span style="display:flex;"><span>    [<span style="color:#2aa198">&#34;key1&#34;</span>, <span style="color:#2aa198">&#34;value&#34;</span>], 
+</span></span><span style="display:flex;"><span>    [<span style="color:#2aa198">&#34;key2&#34;</span>, <span style="color:#2aa198">37</span>]
+</span></span><span style="display:flex;"><span>  ])
+</span></span><span style="display:flex;"><span>)
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Produces:
+</span></span></span><span style="display:flex;"><span><span style="color:#b58900">Object</span> { key1<span style="color:#719e07">:</span> <span style="color:#2aa198">&#34;value&#34;</span>, key2<span style="color:#719e07">:</span> <span style="color:#2aa198">37</span> }
+</span></span></code></pre></div></li>
 <li>
 <p>Get symbol description from read-only property <code>.description</code>:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#268bd2">const</span> sym <span style="color:#719e07">=</span> Symbol(<span style="color:#2aa198">&#39;foo&#39;</span>);
-console.log(sym.description);
-
-<span style="color:#586e75">// Outputs:
-</span><span style="color:#586e75"></span>foo
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#268bd2">const</span> sym <span style="color:#719e07">=</span> Symbol(<span style="color:#2aa198">&#39;foo&#39;</span>);
+</span></span><span style="display:flex;"><span>console.log(sym.description);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Outputs:
+</span></span></span><span style="display:flex;"><span>foo
+</span></span></code></pre></div></li>
 <li>
 <p>Catch without the once-mandatory parameter in catch block:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#719e07">try</span> {
-  <span style="color:#719e07">throw</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Error</span>(<span style="color:#2aa198">&#34;Some error&#34;</span>);
-} <span style="color:#719e07">catch</span> {
-  console.log(<span style="color:#2aa198">&#39;An error occured&#39;</span>);
-}
-
-<span style="color:#586e75">// Outputs:
-</span><span style="color:#586e75"></span>An error occured
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#719e07">try</span> {
+</span></span><span style="display:flex;"><span>  <span style="color:#719e07">throw</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Error</span>(<span style="color:#2aa198">&#34;Some error&#34;</span>);
+</span></span><span style="display:flex;"><span>} <span style="color:#719e07">catch</span> {
+</span></span><span style="display:flex;"><span>  console.log(<span style="color:#2aa198">&#39;An error occured&#39;</span>);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Outputs:
+</span></span></span><span style="display:flex;"><span>An error occured
+</span></span></code></pre></div></li>
 <li>
 <p>Return source code of a function, verbatim, using <code>toString()</code> method:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#268bd2">const</span> fn <span style="color:#719e07">=</span> (param1, param2) =&gt; {
-  console.log(param1, param2);
-}
-
-console.log(fn.toString())
-
-<span style="color:#586e75">// Outputs:
-</span><span style="color:#586e75"></span>(param1, param2) =&gt; {
-  console.log(param1, param2);
-}
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#268bd2">const</span> fn <span style="color:#719e07">=</span> (param1, param2) =&gt; {
+</span></span><span style="display:flex;"><span>  console.log(param1, param2);
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>console.log(fn.toString())
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Outputs:
+</span></span></span><span style="display:flex;"><span>(param1, param2) =&gt; {
+</span></span><span style="display:flex;"><span>  console.log(param1, param2);
+</span></span><span style="display:flex;"><span>}
+</span></span></code></pre></div></li>
 <li>
 <p>Return all matches (and capturing group) of a string against given regular expression:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#268bd2">const</span> regexp <span style="color:#719e07">=</span> <span style="color:#b58900">RegExp</span>(<span style="color:#2aa198">&#39;l&#39;</span>,<span style="color:#2aa198">&#39;g&#39;</span>); 
-<span style="color:#268bd2">const</span> str <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;Hello world&#39;</span>;
-<span style="color:#268bd2">let</span> matches <span style="color:#719e07">=</span> str.matchAll(regexp);
-
-<span style="color:#719e07">for</span> (<span style="color:#268bd2">const</span> match <span style="color:#719e07">of</span> matches) {
-  console.log(match); 
-}
-
-<span style="color:#586e75">// Outputs:
-</span><span style="color:#586e75"></span><span style="color:#b58900">Array</span> [<span style="color:#2aa198">&#34;l&#34;</span>]
-<span style="color:#b58900">Array</span> [<span style="color:#2aa198">&#34;l&#34;</span>]
-<span style="color:#b58900">Array</span> [<span style="color:#2aa198">&#34;l&#34;</span>]
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#268bd2">const</span> regexp <span style="color:#719e07">=</span> <span style="color:#b58900">RegExp</span>(<span style="color:#2aa198">&#39;l&#39;</span>,<span style="color:#2aa198">&#39;g&#39;</span>); 
+</span></span><span style="display:flex;"><span><span style="color:#268bd2">const</span> str <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;Hello world&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#268bd2">let</span> matches <span style="color:#719e07">=</span> str.matchAll(regexp);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#719e07">for</span> (<span style="color:#268bd2">const</span> match <span style="color:#719e07">of</span> matches) {
+</span></span><span style="display:flex;"><span>  console.log(match); 
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Outputs:
+</span></span></span><span style="display:flex;"><span><span style="color:#b58900">Array</span> [<span style="color:#2aa198">&#34;l&#34;</span>]
+</span></span><span style="display:flex;"><span><span style="color:#b58900">Array</span> [<span style="color:#2aa198">&#34;l&#34;</span>]
+</span></span><span style="display:flex;"><span><span style="color:#b58900">Array</span> [<span style="color:#2aa198">&#34;l&#34;</span>]
+</span></span></code></pre></div></li>
 <li>
 <p>Map then flatten the array using <code>flatMap</code></p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js">[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, <span style="color:#2aa198">4</span>].flatMap(elem =&gt; [elem <span style="color:#719e07">*</span> <span style="color:#2aa198">2</span>])
-
-<span style="color:#586e75">// Produces:
-</span><span style="color:#586e75"></span>[<span style="color:#2aa198">2</span>, <span style="color:#2aa198">4</span>, <span style="color:#2aa198">6</span>, <span style="color:#2aa198">8</span>]
-</code></pre></div></li>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span>[<span style="color:#2aa198">1</span>, <span style="color:#2aa198">2</span>, <span style="color:#2aa198">3</span>, <span style="color:#2aa198">4</span>].flatMap(elem =&gt; [elem <span style="color:#719e07">*</span> <span style="color:#2aa198">2</span>])
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// Produces:
+</span></span></span><span style="display:flex;"><span>[<span style="color:#2aa198">2</span>, <span style="color:#2aa198">4</span>, <span style="color:#2aa198">6</span>, <span style="color:#2aa198">8</span>]
+</span></span></code></pre></div></li>
 </ol>
 <h4 id="are-these-features-ready-to-be-used">Are these features ready to be used?</h4>
 <p>Well, some are and some are not. You can check for browser or nodejs compatibility by looking up features on MDN.</p>
@@ -218,7 +241,7 @@ console.log(fn.toString())
         </main>
         <footer>
             
-                <p>© 2021<br>
+                <p>© 2026<br>
 Powered by <a target="_blank" href="https://gohugo.io/">Hugo</a>, theme <a target="_blank" href="https://github.com/mitrichius/hugo-theme-anubis">Anubis</a>.
 </p>
             

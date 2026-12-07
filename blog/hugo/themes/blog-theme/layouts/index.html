@@ -9,7 +9,7 @@
         </header>
 
         <div class="content">
-            {{ .Summary | safeHTML }}
+            {{ .Summary | plainify | htmlUnescape | truncate 480 }}
         </div>
 <!--         {{ if .Truncated }}
             <div class="read-more">

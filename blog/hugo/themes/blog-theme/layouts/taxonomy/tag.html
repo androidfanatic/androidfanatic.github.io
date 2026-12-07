@@ -12,7 +12,7 @@
             </h1>
         </header>
         <div class="content">
-            {{ .Summary }}
+            {{ .Summary | plainify | htmlUnescape | truncate 480 }}
         </div>
         {{ partial "articleInfoDate.html" . }}
 <!--         {{ if .Truncated }}

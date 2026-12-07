@@ -6,6 +6,8 @@
     <description>Blog (Tags)</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
+    <managingEditor>manish_raj@outlook.com (Manish Raj)</managingEditor>
+    <webMaster>manish_raj@outlook.com (Manish Raj)</webMaster>
     <copyright> </copyright>
     
     <atom:link href="https://manishraj.dev/blog/tags/index.xml" rel="self" type="application/rss+xml" />

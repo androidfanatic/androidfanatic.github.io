@@ -16,20 +16,25 @@
 <link rel="icon" type="image/x-icon" href="https://manishraj.dev/blog/favicon.ico">
 <link rel="apple-touch-icon-precomposed" href="https://manishraj.dev/blog/favicon.png">
 
-<link rel="stylesheet" href="https://manishraj.dev/blog/css/style.css?rnd=1635667156" />
+<link rel="stylesheet" href="https://manishraj.dev/blog/css/style.css?rnd=1796686034" />
 
-<meta property="og:title" content="Mapping My Ladakh Road Trip" />
-<meta property="og:description" content="Back in May, I went on a week long road trip with two of my friends and we clicked a ton of photos along the way. The goal of this exercise is to visualize those photos on an interactive map.
-Planned route starting from Delhi and ending at Pangong Lake.   I started by curating all the photos and dumping them in a directory. The next step is to write a nodejs script to process these files." />
-<meta property="og:type" content="article" />
-<meta property="og:url" content="https://manishraj.dev/blog/post/mapping-my-ladakh-road-trip/" />
-<meta property="article:published_time" content="2019-08-21T23:30:51+05:30" />
-<meta property="article:modified_time" content="2019-08-21T23:30:51+05:30" />
+<meta property="og:url" content="https://manishraj.dev/blog/post/mapping-my-ladakh-road-trip/">
+	<meta property="og:site_name" content="Blog">
+	<meta property="og:title" content="Mapping My Ladakh Road Trip">
+	<meta property="og:description" content="Back in May, I went on a week long road trip with two of my friends and we clicked a ton of photos along the way. The goal of this exercise is to visualize those photos on an interactive map.
+Planned route starting from Delhi and ending at Pangong Lake. I started by curating all the photos and dumping them in a directory. The next step is to write a nodejs script to process these files.">
+	<meta property="og:locale" content="en_us">
+	<meta property="og:type" content="article">
+		<meta property="article:section" content="post">
+		<meta property="article:published_time" content="2019-08-21T23:30:51+05:30">
+		<meta property="article:modified_time" content="2019-08-21T23:30:51+05:30">
 
-<meta name="twitter:card" content="summary"/>
-<meta name="twitter:title" content="Mapping My Ladakh Road Trip"/>
-<meta name="twitter:description" content="Back in May, I went on a week long road trip with two of my friends and we clicked a ton of photos along the way. The goal of this exercise is to visualize those photos on an interactive map.
-Planned route starting from Delhi and ending at Pangong Lake.   I started by curating all the photos and dumping them in a directory. The next step is to write a nodejs script to process these files."/>
+
+	<meta name="twitter:card" content="summary">
+	<meta name="twitter:title" content="Mapping My Ladakh Road Trip">
+	<meta name="twitter:description" content="Back in May, I went on a week long road trip with two of my friends and we clicked a ton of photos along the way. The goal of this exercise is to visualize those photos on an interactive map.
+Planned route starting from Delhi and ending at Pangong Lake. I started by curating all the photos and dumping them in a directory. The next step is to write a nodejs script to process these files.">
+			<meta name="twitter:site" content="@manishr41883690">
 
 
 
@@ -73,139 +78,139 @@ Planned route starting from Delhi and ending at Pangong Lake.   I started by cur
 </figure>
 <p>I started by curating all the photos and dumping them in a directory. The next step is to write a nodejs script to process these files.</p>
 <p>To begin with, we will lists all the files in target folder and filters out jpegs. This is done to discard any png or mp4 files in the folder.</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#268bd2">const</span> allFiles <span style="color:#719e07">=</span> fs.readdirSync(path.join(__dirname, <span style="color:#2aa198">&#39;files&#39;</span>));
-<span style="color:#268bd2">const</span> jpegs <span style="color:#719e07">=</span> allFiles.filter(file =&gt; <span style="color:#719e07">/</span>\.jpe<span style="color:#719e07">?</span>g$<span style="color:#719e07">/</span>i.test(file));
-</code></pre></div><p>Next we will parse data out of all the selected jpegs. Given the asynchronous nature of <a href="https://github.com/gomfunkel/node-exif" target="_blank">EXIF</a> data extraction, we will create an array of promises that we&rsquo;d later resolve using <code>Promise.all()</code> to get EXIF data of all these files in an array.</p>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#268bd2">const</span> allFiles <span style="color:#719e07">=</span> fs.readdirSync(path.join(__dirname, <span style="color:#2aa198">&#39;files&#39;</span>));
+</span></span><span style="display:flex;"><span><span style="color:#268bd2">const</span> jpegs <span style="color:#719e07">=</span> allFiles.filter(file =&gt; <span style="color:#719e07">/</span>\.jpe<span style="color:#719e07">?</span>g$<span style="color:#719e07">/</span>i.test(file));
+</span></span></code></pre></div><p>Next we will parse data out of all the selected jpegs. Given the asynchronous nature of <a href="https://github.com/gomfunkel/node-exif" target="_blank">EXIF</a> data extraction, we will create an array of promises that we&rsquo;d later resolve using <code>Promise.all()</code> to get EXIF data of all these files in an array.</p>
 <p>The result of these promises are structured in JSON format, that we&rsquo;d then use to render the photos back on a map.</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#586e75">// require ExifImage
-</span><span style="color:#586e75"></span><span style="color:#268bd2">const</span> ExifImage <span style="color:#719e07">=</span> require(<span style="color:#2aa198">&#39;exif&#39;</span>).ExifImage;
-
-<span style="color:#268bd2">const</span> allPromises <span style="color:#719e07">=</span> jpegs.map(jpeg =&gt; {
-  <span style="color:#719e07">return</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Promise</span>((resolve, reject) =&gt; {
-    <span style="color:#719e07">try</span> {
-      <span style="color:#268bd2">const</span> filePath <span style="color:#719e07">=</span> path.join(<span style="color:#2aa198">&#39;files&#39;</span>, jpeg);
-      ExifImage({ image<span style="color:#719e07">:</span> filePath }, <span style="color:#268bd2">function</span> (err, exifData) {
-        <span style="color:#719e07">if</span> (err) { reject(err); }
-        <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (exifData <span style="color:#719e07">&amp;&amp;</span> exifData.gps 
-          <span style="color:#719e07">&amp;&amp;</span> exifData.gps.GPSLatitude
-        ) {
-          resolve({ jpeg, exifData });
-        } <span style="color:#719e07">else</span> { resolve(); }
-      });
-    } <span style="color:#719e07">catch</span> (err) { reject(err); }
-  });
-});
-</code></pre></div><p>To add these images on a map, we also need to either host the images somewhere and add a link to the JSON or base64 encode the image, include the encoded image in the JSON structure and then serve them on the map using HTML data URLs.</p>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#586e75">// require ExifImage
+</span></span></span><span style="display:flex;"><span><span style="color:#268bd2">const</span> ExifImage <span style="color:#719e07">=</span> require(<span style="color:#2aa198">&#39;exif&#39;</span>).ExifImage;
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#268bd2">const</span> allPromises <span style="color:#719e07">=</span> jpegs.map(jpeg =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#719e07">return</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Promise</span>((resolve, reject) =&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#719e07">try</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#268bd2">const</span> filePath <span style="color:#719e07">=</span> path.join(<span style="color:#2aa198">&#39;files&#39;</span>, jpeg);
+</span></span><span style="display:flex;"><span>      ExifImage({ image<span style="color:#719e07">:</span> filePath }, <span style="color:#268bd2">function</span> (err, exifData) {
+</span></span><span style="display:flex;"><span>        <span style="color:#719e07">if</span> (err) { reject(err); }
+</span></span><span style="display:flex;"><span>        <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (exifData <span style="color:#719e07">&amp;&amp;</span> exifData.gps 
+</span></span><span style="display:flex;"><span>          <span style="color:#719e07">&amp;&amp;</span> exifData.gps.GPSLatitude
+</span></span><span style="display:flex;"><span>        ) {
+</span></span><span style="display:flex;"><span>          resolve({ jpeg, exifData });
+</span></span><span style="display:flex;"><span>        } <span style="color:#719e07">else</span> { resolve(); }
+</span></span><span style="display:flex;"><span>      });
+</span></span><span style="display:flex;"><span>    } <span style="color:#719e07">catch</span> (err) { reject(err); }
+</span></span><span style="display:flex;"><span>  });
+</span></span><span style="display:flex;"><span>});
+</span></span></code></pre></div><p>To add these images on a map, we also need to either host the images somewhere and add a link to the JSON or base64 encode the image, include the encoded image in the JSON structure and then serve them on the map using HTML data URLs.</p>
 <p>I picked the second approach because of its simplicity and used <a href="https://www.npmjs.com/package/sharp" target="_blank" title="Sharp NPM module">sharp</a> npm module to do so.</p>
 <p>Instead of storing encoded values of full size images, we will resize the images to a maximum of 180 pixels using sharp, which works well enough for the visualization.</p>
 <p>I also used the command <code>mogrify -auto-orient *.jpg</code> to auto orient some of the images in the folder that were oriented incorrectly but had the correct orientation information embedded in their exif data.</p>
 <p>The modified script looks something like this:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#586e75">// require sharp
-</span><span style="color:#586e75"></span><span style="color:#268bd2">const</span> sharp <span style="color:#719e07">=</span> require(<span style="color:#2aa198">&#39;sharp&#39;</span>);
-
-<span style="color:#268bd2">const</span> allPromises <span style="color:#719e07">=</span> jpegs.map(jpeg =&gt; {
-  <span style="color:#719e07">return</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Promise</span>((resolve, reject) =&gt; {
-    <span style="color:#719e07">try</span> {
-      <span style="color:#268bd2">const</span> filePath <span style="color:#719e07">=</span> path.join(<span style="color:#2aa198">&#39;files&#39;</span>, jpeg);
-      ExifImage({ image<span style="color:#719e07">:</span> filePath }, <span style="color:#268bd2">function</span> (err, exifData) {
-        <span style="color:#719e07">if</span> (err) { reject(err); }
-        <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (exifData <span style="color:#719e07">&amp;&amp;</span> exifData.gps <span style="color:#719e07">&amp;&amp;</span> exifData.gps.GPSLatitude) {
-          sharp(filePath)
-            .resize(<span style="color:#2aa198">180</span>)
-            .toBuffer()
-            .then(data =&gt; {
-              resolve({
-                jpeg,
-                exifData,
-                img<span style="color:#719e07">:</span> data.toString(<span style="color:#2aa198">&#39;base64&#39;</span>)
-              });
-            }).<span style="color:#719e07">catch</span>(reject);
-        } <span style="color:#719e07">else</span> { resolve(); }
-      });
-    } <span style="color:#719e07">catch</span> (err) { reject(err); }
-  });
-});
-</code></pre></div><p>Finally we need to wait for all the promises to resolve with an array containing exif information of all images. I used <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all" target="_blank"><code>Promise.all()</code></a> which does just that.</p>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#586e75">// require sharp
+</span></span></span><span style="display:flex;"><span><span style="color:#268bd2">const</span> sharp <span style="color:#719e07">=</span> require(<span style="color:#2aa198">&#39;sharp&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#268bd2">const</span> allPromises <span style="color:#719e07">=</span> jpegs.map(jpeg =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#719e07">return</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Promise</span>((resolve, reject) =&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#719e07">try</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#268bd2">const</span> filePath <span style="color:#719e07">=</span> path.join(<span style="color:#2aa198">&#39;files&#39;</span>, jpeg);
+</span></span><span style="display:flex;"><span>      ExifImage({ image<span style="color:#719e07">:</span> filePath }, <span style="color:#268bd2">function</span> (err, exifData) {
+</span></span><span style="display:flex;"><span>        <span style="color:#719e07">if</span> (err) { reject(err); }
+</span></span><span style="display:flex;"><span>        <span style="color:#719e07">else</span> <span style="color:#719e07">if</span> (exifData <span style="color:#719e07">&amp;&amp;</span> exifData.gps <span style="color:#719e07">&amp;&amp;</span> exifData.gps.GPSLatitude) {
+</span></span><span style="display:flex;"><span>          sharp(filePath)
+</span></span><span style="display:flex;"><span>            .resize(<span style="color:#2aa198">180</span>)
+</span></span><span style="display:flex;"><span>            .toBuffer()
+</span></span><span style="display:flex;"><span>            .then(data =&gt; {
+</span></span><span style="display:flex;"><span>              resolve({
+</span></span><span style="display:flex;"><span>                jpeg,
+</span></span><span style="display:flex;"><span>                exifData,
+</span></span><span style="display:flex;"><span>                img<span style="color:#719e07">:</span> data.toString(<span style="color:#2aa198">&#39;base64&#39;</span>)
+</span></span><span style="display:flex;"><span>              });
+</span></span><span style="display:flex;"><span>            }).<span style="color:#719e07">catch</span>(reject);
+</span></span><span style="display:flex;"><span>        } <span style="color:#719e07">else</span> { resolve(); }
+</span></span><span style="display:flex;"><span>      });
+</span></span><span style="display:flex;"><span>    } <span style="color:#719e07">catch</span> (err) { reject(err); }
+</span></span><span style="display:flex;"><span>  });
+</span></span><span style="display:flex;"><span>});
+</span></span></code></pre></div><p>Finally we need to wait for all the promises to resolve with an array containing exif information of all images. I used <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all" target="_blank"><code>Promise.all()</code></a> which does just that.</p>
 <p>I also wrote two helper functions to convert GPS data from Exif tags into latitude and longitude coordinates. I also used moment.js to parse the date-time of images and convert them into JavaScript timestamp. It worked out well with a bit of timezone correction.</p>
 <p>After filtering the array to only include images that have meaningful GPS information
 and also sorting the result by timestamp, we have our final JSON ready to be served on a map.</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#268bd2">const</span> moment <span style="color:#719e07">=</span> require(<span style="color:#2aa198">&#39;moment&#39;</span>);
-
-<span style="color:#b58900">Promise</span>.all(allPromises).then(allExifData =&gt; {
-  <span style="color:#268bd2">const</span> jpegWithCoords <span style="color:#719e07">=</span> allExifData
-    .filter(data =&gt; data <span style="color:#719e07">&amp;&amp;</span> data.jpeg <span style="color:#719e07">&amp;&amp;</span> data.img)
-    .map(({ jpeg, exifData, img }) =&gt; ({
-      jpeg,
-      coords<span style="color:#719e07">:</span> exifDataToLngLat(exifData.gps),
-      timestamp<span style="color:#719e07">:</span> moment(
-        exifData.exif.CreateDate,
-        <span style="color:#2aa198">&#34;YYYY:MM:DD hh:mm:ss&#34;</span>
-      ),
-      img,
-    })).sort((a, b) =&gt; a.timestamp <span style="color:#719e07">-</span> b.timestamp);
-  <span style="color:#586e75">// write the file
-</span><span style="color:#586e75"></span>  fs.writeFileSync(
-    path.join(__dirname, <span style="color:#2aa198">&#39;files&#39;</span>, <span style="color:#2aa198">&#39;places.json&#39;</span>),
-    JSON.stringify(jpegWithCoords)
-  );
-}).<span style="color:#719e07">catch</span>(console.error)
-</code></pre></div><p>Here are the two helper methods:</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js"><span style="color:#586e75">// convert degree, minutes, seconds
-</span><span style="color:#586e75"></span><span style="color:#268bd2">const</span> convertDMSToDD <span style="color:#719e07">=</span> (degrees, minutes, seconds, direction) =&gt; {
-  <span style="color:#268bd2">let</span> dd <span style="color:#719e07">=</span> degrees <span style="color:#719e07">+</span> (minutes <span style="color:#719e07">/</span> <span style="color:#2aa198">60</span>) <span style="color:#719e07">+</span> (seconds <span style="color:#719e07">/</span> <span style="color:#2aa198">3600</span>);
-  <span style="color:#719e07">if</span> (direction <span style="color:#719e07">===</span> <span style="color:#2aa198">&#39;S&#39;</span> <span style="color:#719e07">||</span> direction <span style="color:#719e07">===</span> <span style="color:#2aa198">&#39;W&#39;</span>) {
-    dd <span style="color:#719e07">*=</span> <span style="color:#719e07">-</span><span style="color:#2aa198">1</span>;
-  }
-  <span style="color:#719e07">return</span> dd;
-}
-
-<span style="color:#586e75">// convert exif data to lngLat
-</span><span style="color:#586e75"></span><span style="color:#268bd2">const</span> exifDataToLngLat <span style="color:#719e07">=</span> (exifData) =&gt; {
-  <span style="color:#268bd2">const</span> latDegree <span style="color:#719e07">=</span> exifData.GPSLatitude[<span style="color:#2aa198">0</span>];
-  <span style="color:#268bd2">const</span> latMinute <span style="color:#719e07">=</span> exifData.GPSLatitude[<span style="color:#2aa198">1</span>];
-  <span style="color:#268bd2">const</span> latSecond <span style="color:#719e07">=</span> exifData.GPSLatitude[<span style="color:#2aa198">2</span>];
-  <span style="color:#268bd2">const</span> latDirection <span style="color:#719e07">=</span> exifData.GPSLatitudeRef;
-  <span style="color:#268bd2">const</span> lat <span style="color:#719e07">=</span> convertDMSToDD(latDegree, latMinute, latSecond, latDirection);
-
-  <span style="color:#268bd2">const</span> lngDegree <span style="color:#719e07">=</span> exifData.GPSLongitude[<span style="color:#2aa198">0</span>];
-  <span style="color:#268bd2">const</span> lngMinute <span style="color:#719e07">=</span> exifData.GPSLongitude[<span style="color:#2aa198">1</span>];
-  <span style="color:#268bd2">const</span> lngSecond <span style="color:#719e07">=</span> exifData.GPSLongitude[<span style="color:#2aa198">2</span>];
-  <span style="color:#268bd2">const</span> lngDirection <span style="color:#719e07">=</span> exifData.GPSLongitudeRef;
-  <span style="color:#268bd2">const</span> lng <span style="color:#719e07">=</span> convertDMSToDD(lngDegree, lngMinute, lngSecond, lngDirection);
-  <span style="color:#719e07">return</span> { lng, lat };
-};
-</code></pre></div><p>Once the JSON is ready, visualizing the data on map is pretty straightforward. Using <a href="https://docs.mapbox.com/mapbox-gl-js/example/custom-marker-icons/" target="_blank">mapbox-gl-js</a> and following snippet, we were able to visualize the data on maps.</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-js" data-lang="js">fetch(<span style="color:#2aa198">&#39;places.json&#39;</span>).then(res =&gt; res.json()).then(places =&gt; {
-  places.forEach(place =&gt; {
-    <span style="color:#268bd2">const</span> el <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
-    el.className <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;marker&#39;</span>;
-    el.innerText <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;📌&#39;</span>;
-    el.onclick <span style="color:#719e07">=</span> () =&gt; {
-      <span style="color:#268bd2">let</span> removed <span style="color:#719e07">=</span> <span style="color:#cb4b16">false</span>;
-      el.querySelectorAll(<span style="color:#2aa198">&#39;.imageElement&#39;</span>).forEach(elem =&gt; {
-        removed <span style="color:#719e07">=</span> <span style="color:#cb4b16">true</span>;
-        elem.remove();
-      })
-      <span style="color:#719e07">if</span> (<span style="color:#719e07">!</span>removed) {
-        <span style="color:#268bd2">const</span> imgEl <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
-
-        imgEl.className <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;imgElement&#39;</span>;
-        <span style="color:#268bd2">const</span> img <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;img&#39;</span>);
-        img.src <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;data:image/jpg;base64,&#39;</span> <span style="color:#719e07">+</span> place.img;
-        <span style="color:#268bd2">const</span> captionEl <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;p&#39;</span>);
-        captionEl.innerText <span style="color:#719e07">=</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Date</span>(place.timestamp);
-
-        imgEl.appendChild(img);
-        imgEl.appendChild(captionEl);
-        el.appendChild(imgEl);
-      }
-    }
-    <span style="color:#719e07">new</span> mapboxgl.Marker(el)
-      .setLngLat(place.coords)
-      .addTo(map);
-  })
-}).<span style="color:#719e07">catch</span>(console.error);
-</code></pre></div><p>And here&rsquo;s the final interactive map. Click on the pins to view photos and the time when they were taken.</p>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#268bd2">const</span> moment <span style="color:#719e07">=</span> require(<span style="color:#2aa198">&#39;moment&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#b58900">Promise</span>.all(allPromises).then(allExifData =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> jpegWithCoords <span style="color:#719e07">=</span> allExifData
+</span></span><span style="display:flex;"><span>    .filter(data =&gt; data <span style="color:#719e07">&amp;&amp;</span> data.jpeg <span style="color:#719e07">&amp;&amp;</span> data.img)
+</span></span><span style="display:flex;"><span>    .map(({ jpeg, exifData, img }) =&gt; ({
+</span></span><span style="display:flex;"><span>      jpeg,
+</span></span><span style="display:flex;"><span>      coords<span style="color:#719e07">:</span> exifDataToLngLat(exifData.gps),
+</span></span><span style="display:flex;"><span>      timestamp<span style="color:#719e07">:</span> moment(
+</span></span><span style="display:flex;"><span>        exifData.exif.CreateDate,
+</span></span><span style="display:flex;"><span>        <span style="color:#2aa198">&#34;YYYY:MM:DD hh:mm:ss&#34;</span>
+</span></span><span style="display:flex;"><span>      ),
+</span></span><span style="display:flex;"><span>      img,
+</span></span><span style="display:flex;"><span>    })).sort((a, b) =&gt; a.timestamp <span style="color:#719e07">-</span> b.timestamp);
+</span></span><span style="display:flex;"><span>  <span style="color:#586e75">// write the file
+</span></span></span><span style="display:flex;"><span>  fs.writeFileSync(
+</span></span><span style="display:flex;"><span>    path.join(__dirname, <span style="color:#2aa198">&#39;files&#39;</span>, <span style="color:#2aa198">&#39;places.json&#39;</span>),
+</span></span><span style="display:flex;"><span>    JSON.stringify(jpegWithCoords)
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span>}).<span style="color:#719e07">catch</span>(console.error)
+</span></span></code></pre></div><p>Here are the two helper methods:</p>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span><span style="color:#586e75">// convert degree, minutes, seconds
+</span></span></span><span style="display:flex;"><span><span style="color:#268bd2">const</span> convertDMSToDD <span style="color:#719e07">=</span> (degrees, minutes, seconds, direction) =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">let</span> dd <span style="color:#719e07">=</span> degrees <span style="color:#719e07">+</span> (minutes <span style="color:#719e07">/</span> <span style="color:#2aa198">60</span>) <span style="color:#719e07">+</span> (seconds <span style="color:#719e07">/</span> <span style="color:#2aa198">3600</span>);
+</span></span><span style="display:flex;"><span>  <span style="color:#719e07">if</span> (direction <span style="color:#719e07">===</span> <span style="color:#2aa198">&#39;S&#39;</span> <span style="color:#719e07">||</span> direction <span style="color:#719e07">===</span> <span style="color:#2aa198">&#39;W&#39;</span>) {
+</span></span><span style="display:flex;"><span>    dd <span style="color:#719e07">*=</span> <span style="color:#719e07">-</span><span style="color:#2aa198">1</span>;
+</span></span><span style="display:flex;"><span>  }
+</span></span><span style="display:flex;"><span>  <span style="color:#719e07">return</span> dd;
+</span></span><span style="display:flex;"><span>}
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span><span style="color:#586e75">// convert exif data to lngLat
+</span></span></span><span style="display:flex;"><span><span style="color:#268bd2">const</span> exifDataToLngLat <span style="color:#719e07">=</span> (exifData) =&gt; {
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> latDegree <span style="color:#719e07">=</span> exifData.GPSLatitude[<span style="color:#2aa198">0</span>];
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> latMinute <span style="color:#719e07">=</span> exifData.GPSLatitude[<span style="color:#2aa198">1</span>];
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> latSecond <span style="color:#719e07">=</span> exifData.GPSLatitude[<span style="color:#2aa198">2</span>];
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> latDirection <span style="color:#719e07">=</span> exifData.GPSLatitudeRef;
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> lat <span style="color:#719e07">=</span> convertDMSToDD(latDegree, latMinute, latSecond, latDirection);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> lngDegree <span style="color:#719e07">=</span> exifData.GPSLongitude[<span style="color:#2aa198">0</span>];
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> lngMinute <span style="color:#719e07">=</span> exifData.GPSLongitude[<span style="color:#2aa198">1</span>];
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> lngSecond <span style="color:#719e07">=</span> exifData.GPSLongitude[<span style="color:#2aa198">2</span>];
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> lngDirection <span style="color:#719e07">=</span> exifData.GPSLongitudeRef;
+</span></span><span style="display:flex;"><span>  <span style="color:#268bd2">const</span> lng <span style="color:#719e07">=</span> convertDMSToDD(lngDegree, lngMinute, lngSecond, lngDirection);
+</span></span><span style="display:flex;"><span>  <span style="color:#719e07">return</span> { lng, lat };
+</span></span><span style="display:flex;"><span>};
+</span></span></code></pre></div><p>Once the JSON is ready, visualizing the data on map is pretty straightforward. Using <a href="https://docs.mapbox.com/mapbox-gl-js/example/custom-marker-icons/" target="_blank">mapbox-gl-js</a> and following snippet, we were able to visualize the data on maps.</p>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-js" data-lang="js"><span style="display:flex;"><span>fetch(<span style="color:#2aa198">&#39;places.json&#39;</span>).then(res =&gt; res.json()).then(places =&gt; {
+</span></span><span style="display:flex;"><span>  places.forEach(place =&gt; {
+</span></span><span style="display:flex;"><span>    <span style="color:#268bd2">const</span> el <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
+</span></span><span style="display:flex;"><span>    el.className <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;marker&#39;</span>;
+</span></span><span style="display:flex;"><span>    el.innerText <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;📌&#39;</span>;
+</span></span><span style="display:flex;"><span>    el.onclick <span style="color:#719e07">=</span> () =&gt; {
+</span></span><span style="display:flex;"><span>      <span style="color:#268bd2">let</span> removed <span style="color:#719e07">=</span> <span style="color:#cb4b16">false</span>;
+</span></span><span style="display:flex;"><span>      el.querySelectorAll(<span style="color:#2aa198">&#39;.imageElement&#39;</span>).forEach(elem =&gt; {
+</span></span><span style="display:flex;"><span>        removed <span style="color:#719e07">=</span> <span style="color:#cb4b16">true</span>;
+</span></span><span style="display:flex;"><span>        elem.remove();
+</span></span><span style="display:flex;"><span>      })
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">if</span> (<span style="color:#719e07">!</span>removed) {
+</span></span><span style="display:flex;"><span>        <span style="color:#268bd2">const</span> imgEl <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        imgEl.className <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;imgElement&#39;</span>;
+</span></span><span style="display:flex;"><span>        <span style="color:#268bd2">const</span> img <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;img&#39;</span>);
+</span></span><span style="display:flex;"><span>        img.src <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;data:image/jpg;base64,&#39;</span> <span style="color:#719e07">+</span> place.img;
+</span></span><span style="display:flex;"><span>        <span style="color:#268bd2">const</span> captionEl <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;p&#39;</span>);
+</span></span><span style="display:flex;"><span>        captionEl.innerText <span style="color:#719e07">=</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Date</span>(place.timestamp);
+</span></span><span style="display:flex;"><span>
+</span></span><span style="display:flex;"><span>        imgEl.appendChild(img);
+</span></span><span style="display:flex;"><span>        imgEl.appendChild(captionEl);
+</span></span><span style="display:flex;"><span>        el.appendChild(imgEl);
+</span></span><span style="display:flex;"><span>      }
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    <span style="color:#719e07">new</span> mapboxgl.Marker(el)
+</span></span><span style="display:flex;"><span>      .setLngLat(place.coords)
+</span></span><span style="display:flex;"><span>      .addTo(map);
+</span></span><span style="display:flex;"><span>  })
+</span></span><span style="display:flex;"><span>}).<span style="color:#719e07">catch</span>(console.error);
+</span></span></code></pre></div><p>And here&rsquo;s the final interactive map. Click on the pins to view photos and the time when they were taken.</p>
 <iframe src="https://manishraj.dev/blog/html/ladakh" style="width: 640px; height: 320px; border: 0px; margin: auto; display: block;"></iframe>
 <p style="margin-top: 4px;">
   <a href="https://manishraj.dev/blog/html/ladakh" target="_blank"><strong>Click here to view this map in fullscreen</strong></a>
@@ -213,95 +218,95 @@ and also sorting the result by timestamp, we have our final JSON ready to be ser
 <p>In the end, I&rsquo;d say it was a fun exercise for me to create this app and re-explore these vast cold deserts and picturesque locations, using random photos clicked throughout the road trip. I hope you enjoyed the write-up.</p>
 <hr >
 <p>Here&rsquo;s the HTML part of this app that renders the map and the pins on map.</p>
-<div class="highlight"><pre style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-html" data-lang="html"><span style="color:#719e07">&lt;!DOCTYPE html&gt;</span>
-&lt;<span style="color:#268bd2">html</span> lang<span style="color:#719e07">=</span><span style="color:#2aa198">&#34;en&#34;</span>&gt;
-&lt;<span style="color:#268bd2">head</span>&gt;
-  &lt;<span style="color:#268bd2">meta</span> charset<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;utf-8&#39;</span> /&gt;
-  &lt;<span style="color:#268bd2">title</span>&gt;Ladakh 2019&lt;/<span style="color:#268bd2">title</span>&gt;
-  &lt;<span style="color:#268bd2">meta</span> name<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;viewport&#39;</span> content<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;initial-scale=1,maximum-scale=1&#39;</span>&gt;
-  &lt;<span style="color:#268bd2">script</span> src<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;https://api.tiles.mapbox.com/mapbox-gl-js/v1.2.1/mapbox-gl.js&#39;</span>&gt;&lt;/<span style="color:#268bd2">script</span>&gt;
-  &lt;<span style="color:#268bd2">link</span> href<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;https://api.tiles.mapbox.com/mapbox-gl-js/v1.2.1/mapbox-gl.css&#39;</span> rel<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;stylesheet&#39;</span> /&gt;
-  &lt;<span style="color:#268bd2">style</span>&gt;
-    <span style="color:#268bd2">html</span><span style="color:#719e07">,</span>
-    <span style="color:#268bd2">body</span> {
-      <span style="color:#719e07">margin</span>: <span style="color:#2aa198">0</span>;
-      <span style="color:#719e07">padding</span>: <span style="color:#2aa198">0</span>;
-      <span style="color:#719e07">height</span>: <span style="color:#2aa198">100</span><span style="color:#dc322f">%</span>;
-    }
-    #map {
-      <span style="color:#719e07">width</span>: <span style="color:#2aa198">100</span><span style="color:#dc322f">%</span>;
-      <span style="color:#719e07">height</span>: <span style="color:#2aa198">100</span><span style="color:#dc322f">%</span>;
-    }
-    .<span style="color:#268bd2">marker</span> {
-      <span style="color:#719e07">width</span>: <span style="color:#2aa198">12</span><span style="color:#dc322f">px</span>;
-      <span style="color:#719e07">height</span>: <span style="color:#2aa198">12</span><span style="color:#dc322f">px</span>;
-      <span style="color:#719e07">line-height</span>: <span style="color:#2aa198">12</span><span style="color:#dc322f">px</span>;
-      <span style="color:#719e07">display</span>: <span style="color:#719e07">grid</span>;
-      place-items: <span style="color:#cb4b16">center</span>;
-      <span style="color:#719e07">border-radius</span>: <span style="color:#2aa198">50</span><span style="color:#dc322f">%</span>;
-      <span style="color:#719e07">font-size</span>: <span style="color:#2aa198">16</span><span style="color:#dc322f">px</span>;
-    }
-    .<span style="color:#268bd2">imgEl</span> {
-      <span style="color:#719e07">position</span>: <span style="color:#cb4b16">absolute</span>;
-      <span style="color:#719e07">top</span>: <span style="color:#2aa198">0</span>;
-      <span style="color:#719e07">font-size</span>: <span style="color:#2aa198">10</span><span style="color:#dc322f">px</span>;
-      <span style="color:#719e07">color</span>: <span style="color:#2aa198">#fff</span>;
-      <span style="color:#719e07">background</span>: <span style="color:#b58900">rgba</span>(<span style="color:#2aa198">0</span>, <span style="color:#2aa198">0</span>, <span style="color:#2aa198">0</span>, <span style="color:#2aa198">0.5</span>);
-      <span style="color:#719e07">text-align</span>: <span style="color:#cb4b16">center</span>;
-    }
-    .<span style="color:#268bd2">imgEl</span> <span style="color:#268bd2">img</span> {
-      <span style="color:#719e07">max-height</span>: <span style="color:#2aa198">180</span><span style="color:#dc322f">px</span>;
-    }
-  &lt;/<span style="color:#268bd2">style</span>&gt;
-&lt;/<span style="color:#268bd2">head</span>&gt;
-&lt;<span style="color:#268bd2">body</span>&gt;
-  &lt;<span style="color:#268bd2">div</span> id<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;map&#39;</span>&gt;&lt;/<span style="color:#268bd2">div</span>&gt;
-  &lt;<span style="color:#268bd2">script</span>&gt;
-    <span style="color:#268bd2">const</span> base <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;http://13.126.70.198&#39;</span>;
-    mapboxgl.accessToken <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4M29iazA2Z2gycXA4N2pmbDZmangifQ.-g_vE53SD2WrJ6tFX7QHmA&#39;</span>;
-    <span style="color:#268bd2">const</span> map <span style="color:#719e07">=</span> <span style="color:#719e07">new</span> mapboxgl.Map({
-      container<span style="color:#719e07">:</span> <span style="color:#2aa198">&#39;map&#39;</span>,
-      style<span style="color:#719e07">:</span> <span style="color:#2aa198">&#39;mapbox://styles/mapbox/dark-v10&#39;</span>,
-      zoom<span style="color:#719e07">:</span> <span style="color:#2aa198">6</span>,
-      maxZoom<span style="color:#719e07">:</span> <span style="color:#2aa198">20</span>,
-      center<span style="color:#719e07">:</span> [<span style="color:#2aa198">76.5762</span>, <span style="color:#2aa198">33.7782</span>],
-      attributionControl<span style="color:#719e07">:</span> <span style="color:#cb4b16">false</span>,
-    });
-    <span style="color:#268bd2">const</span> popup <span style="color:#719e07">=</span> <span style="color:#719e07">new</span> mapboxgl.Popup();
-    map.on(<span style="color:#2aa198">&#39;load&#39;</span>, () =&gt; {
-      fetch(<span style="color:#2aa198">&#39;places.json&#39;</span>).then(res =&gt; res.json()).then(places =&gt; {
-        places.forEach(place =&gt; {
-          <span style="color:#268bd2">const</span> el <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
-          el.className <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;marker&#39;</span>;
-          el.innerText <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;📌&#39;</span>;
-          el.onclick <span style="color:#719e07">=</span> () =&gt; {
-            <span style="color:#268bd2">let</span> removed <span style="color:#719e07">=</span> <span style="color:#cb4b16">false</span>;
-            el.querySelectorAll(<span style="color:#2aa198">&#39;.imgEl&#39;</span>).forEach(elem =&gt; {
-              removed <span style="color:#719e07">=</span> <span style="color:#cb4b16">true</span>;
-              elem.remove();
-            })
-            <span style="color:#719e07">if</span> (<span style="color:#719e07">!</span>removed) {
-              <span style="color:#268bd2">const</span> imgEl <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
-              imgEl.className <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;imgEl&#39;</span>;
-              <span style="color:#268bd2">const</span> img <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;img&#39;</span>);
-              img.src <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;data:image/jpg;base64,&#39;</span> <span style="color:#719e07">+</span> place.img;
-              <span style="color:#268bd2">const</span> captionEl <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
-              captionEl.innerText <span style="color:#719e07">=</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Date</span>(place.timestamp).toLocaleString();
-              imgEl.appendChild(img);
-              imgEl.appendChild(captionEl);
-              el.appendChild(imgEl);
-            }
-          }
-          <span style="color:#719e07">new</span> mapboxgl.Marker(el)
-            .setLngLat(place.coords)
-            .addTo(map);
-        })
-      }).<span style="color:#719e07">catch</span>(console.error);
-    });
-  &lt;/<span style="color:#268bd2">script</span>&gt;
-&lt;/<span style="color:#268bd2">body</span>&gt;
-&lt;/<span style="color:#268bd2">html</span>&gt;
-</code></pre></div>
+<div class="highlight"><pre tabindex="0" style="color:#93a1a1;background-color:#002b36;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-html" data-lang="html"><span style="display:flex;"><span><span style="color:#719e07">&lt;!DOCTYPE html&gt;</span>
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#268bd2">html</span> lang<span style="color:#719e07">=</span><span style="color:#2aa198">&#34;en&#34;</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#268bd2">head</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#268bd2">meta</span> charset<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;utf-8&#39;</span> /&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#268bd2">title</span>&gt;Ladakh 2019&lt;/<span style="color:#268bd2">title</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#268bd2">meta</span> name<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;viewport&#39;</span> content<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;initial-scale=1,maximum-scale=1&#39;</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#268bd2">script</span> src<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;https://api.tiles.mapbox.com/mapbox-gl-js/v1.2.1/mapbox-gl.js&#39;</span>&gt;&lt;/<span style="color:#268bd2">script</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#268bd2">link</span> href<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;https://api.tiles.mapbox.com/mapbox-gl-js/v1.2.1/mapbox-gl.css&#39;</span> rel<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;stylesheet&#39;</span> /&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#268bd2">style</span>&gt;
+</span></span><span style="display:flex;"><span>    <span style="color:#268bd2">html</span><span style="color:#719e07">,</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#268bd2">body</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">margin</span>: <span style="color:#2aa198">0</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">padding</span>: <span style="color:#2aa198">0</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">height</span>: <span style="color:#2aa198">100</span><span style="color:#dc322f">%</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    #map {
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">width</span>: <span style="color:#2aa198">100</span><span style="color:#dc322f">%</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">height</span>: <span style="color:#2aa198">100</span><span style="color:#dc322f">%</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    .<span style="color:#268bd2">marker</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">width</span>: <span style="color:#2aa198">12</span><span style="color:#dc322f">px</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">height</span>: <span style="color:#2aa198">12</span><span style="color:#dc322f">px</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">line-height</span>: <span style="color:#2aa198">12</span><span style="color:#dc322f">px</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">display</span>: <span style="color:#719e07">grid</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">place-items</span>: <span style="color:#cb4b16">center</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">border-radius</span>: <span style="color:#2aa198">50</span><span style="color:#dc322f">%</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">font-size</span>: <span style="color:#2aa198">16</span><span style="color:#dc322f">px</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    .<span style="color:#268bd2">imgEl</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">position</span>: <span style="color:#cb4b16">absolute</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">top</span>: <span style="color:#2aa198">0</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">font-size</span>: <span style="color:#2aa198">10</span><span style="color:#dc322f">px</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">color</span>: <span style="color:#2aa198">#fff</span>;
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">background</span>: <span style="color:#b58900">rgba</span>(<span style="color:#2aa198">0</span>, <span style="color:#2aa198">0</span>, <span style="color:#2aa198">0</span>, <span style="color:#2aa198">0.5</span>);
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">text-align</span>: <span style="color:#cb4b16">center</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>    .<span style="color:#268bd2">imgEl</span> <span style="color:#268bd2">img</span> {
+</span></span><span style="display:flex;"><span>      <span style="color:#719e07">max-height</span>: <span style="color:#2aa198">180</span><span style="color:#dc322f">px</span>;
+</span></span><span style="display:flex;"><span>    }
+</span></span><span style="display:flex;"><span>  &lt;/<span style="color:#268bd2">style</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#268bd2">head</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;<span style="color:#268bd2">body</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#268bd2">div</span> id<span style="color:#719e07">=</span><span style="color:#2aa198">&#39;map&#39;</span>&gt;&lt;/<span style="color:#268bd2">div</span>&gt;
+</span></span><span style="display:flex;"><span>  &lt;<span style="color:#268bd2">script</span>&gt;
+</span></span><span style="display:flex;"><span>    <span style="color:#268bd2">const</span> base <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;http://13.126.70.198&#39;</span>;
+</span></span><span style="display:flex;"><span>    mapboxgl.accessToken <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;pk.eyJ1IjoibWFwYm94IiwiYSI6ImNpejY4M29iazA2Z2gycXA4N2pmbDZmangifQ.-g_vE53SD2WrJ6tFX7QHmA&#39;</span>;
+</span></span><span style="display:flex;"><span>    <span style="color:#268bd2">const</span> map <span style="color:#719e07">=</span> <span style="color:#719e07">new</span> mapboxgl.Map({
+</span></span><span style="display:flex;"><span>      container<span style="color:#719e07">:</span> <span style="color:#2aa198">&#39;map&#39;</span>,
+</span></span><span style="display:flex;"><span>      style<span style="color:#719e07">:</span> <span style="color:#2aa198">&#39;mapbox://styles/mapbox/dark-v10&#39;</span>,
+</span></span><span style="display:flex;"><span>      zoom<span style="color:#719e07">:</span> <span style="color:#2aa198">6</span>,
+</span></span><span style="display:flex;"><span>      maxZoom<span style="color:#719e07">:</span> <span style="color:#2aa198">20</span>,
+</span></span><span style="display:flex;"><span>      center<span style="color:#719e07">:</span> [<span style="color:#2aa198">76.5762</span>, <span style="color:#2aa198">33.7782</span>],
+</span></span><span style="display:flex;"><span>      attributionControl<span style="color:#719e07">:</span> <span style="color:#cb4b16">false</span>,
+</span></span><span style="display:flex;"><span>    });
+</span></span><span style="display:flex;"><span>    <span style="color:#268bd2">const</span> popup <span style="color:#719e07">=</span> <span style="color:#719e07">new</span> mapboxgl.Popup();
+</span></span><span style="display:flex;"><span>    map.on(<span style="color:#2aa198">&#39;load&#39;</span>, () =&gt; {
+</span></span><span style="display:flex;"><span>      fetch(<span style="color:#2aa198">&#39;places.json&#39;</span>).then(res =&gt; res.json()).then(places =&gt; {
+</span></span><span style="display:flex;"><span>        places.forEach(place =&gt; {
+</span></span><span style="display:flex;"><span>          <span style="color:#268bd2">const</span> el <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
+</span></span><span style="display:flex;"><span>          el.className <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;marker&#39;</span>;
+</span></span><span style="display:flex;"><span>          el.innerText <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;📌&#39;</span>;
+</span></span><span style="display:flex;"><span>          el.onclick <span style="color:#719e07">=</span> () =&gt; {
+</span></span><span style="display:flex;"><span>            <span style="color:#268bd2">let</span> removed <span style="color:#719e07">=</span> <span style="color:#cb4b16">false</span>;
+</span></span><span style="display:flex;"><span>            el.querySelectorAll(<span style="color:#2aa198">&#39;.imgEl&#39;</span>).forEach(elem =&gt; {
+</span></span><span style="display:flex;"><span>              removed <span style="color:#719e07">=</span> <span style="color:#cb4b16">true</span>;
+</span></span><span style="display:flex;"><span>              elem.remove();
+</span></span><span style="display:flex;"><span>            })
+</span></span><span style="display:flex;"><span>            <span style="color:#719e07">if</span> (<span style="color:#719e07">!</span>removed) {
+</span></span><span style="display:flex;"><span>              <span style="color:#268bd2">const</span> imgEl <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
+</span></span><span style="display:flex;"><span>              imgEl.className <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;imgEl&#39;</span>;
+</span></span><span style="display:flex;"><span>              <span style="color:#268bd2">const</span> img <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;img&#39;</span>);
+</span></span><span style="display:flex;"><span>              img.src <span style="color:#719e07">=</span> <span style="color:#2aa198">&#39;data:image/jpg;base64,&#39;</span> <span style="color:#719e07">+</span> place.img;
+</span></span><span style="display:flex;"><span>              <span style="color:#268bd2">const</span> captionEl <span style="color:#719e07">=</span> <span style="color:#b58900">document</span>.createElement(<span style="color:#2aa198">&#39;div&#39;</span>);
+</span></span><span style="display:flex;"><span>              captionEl.innerText <span style="color:#719e07">=</span> <span style="color:#719e07">new</span> <span style="color:#b58900">Date</span>(place.timestamp).toLocaleString();
+</span></span><span style="display:flex;"><span>              imgEl.appendChild(img);
+</span></span><span style="display:flex;"><span>              imgEl.appendChild(captionEl);
+</span></span><span style="display:flex;"><span>              el.appendChild(imgEl);
+</span></span><span style="display:flex;"><span>            }
+</span></span><span style="display:flex;"><span>          }
+</span></span><span style="display:flex;"><span>          <span style="color:#719e07">new</span> mapboxgl.Marker(el)
+</span></span><span style="display:flex;"><span>            .setLngLat(place.coords)
+</span></span><span style="display:flex;"><span>            .addTo(map);
+</span></span><span style="display:flex;"><span>        })
+</span></span><span style="display:flex;"><span>      }).<span style="color:#719e07">catch</span>(console.error);
+</span></span><span style="display:flex;"><span>    });
+</span></span><span style="display:flex;"><span>  &lt;/<span style="color:#268bd2">script</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#268bd2">body</span>&gt;
+</span></span><span style="display:flex;"><span>&lt;/<span style="color:#268bd2">html</span>&gt;
+</span></span></code></pre></div>
         </div>
         <div class="article-info">
     
@@ -319,7 +324,7 @@ and also sorting the result by timestamp, we have our final JSON ready to be ser
         </main>
         <footer>
             
-                <p>© 2021<br>
+                <p>© 2026<br>
 Powered by <a target="_blank" href="https://gohugo.io/">Hugo</a>, theme <a target="_blank" href="https://github.com/mitrichius/hugo-theme-anubis">Anubis</a>.
 </p>
             

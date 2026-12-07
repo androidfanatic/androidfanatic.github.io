@@ -1,18 +1,13 @@
 baseurl = "https://manishraj.dev/blog/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Blog"
 theme = "blog-theme"
 author = "Manish Raj"
 copyright = " "
 canonifyurls = true
-paginate = 10
 publishDir = ".."
 
-googleAnalytics = ""
-disqusShortname = ""
 
-pygmentsStyle = "solarized-dark"
-pygmentsCodeFences = true
 
 [[menu.main]]
   name = "Home"
@@ -29,9 +24,13 @@ pygmentsCodeFences = true
 [markup.goldmark.renderer]
 unsafe= true
 
-languageCode = "en"
-googleAnalytics = ""
-Paginate = 10
+[markup.highlight]
+style = "solarized-dark"
+codeFences = true
+
+[pagination]
+pagerSize = 10
+
 enableRobotsTXT = true
 
 [params.rss] # Adding this tag enables RSS feed
